@@ -7,7 +7,8 @@ import unittest
 class LiteratureLibraryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = Path(__file__).resolve().parents[1] / "docs" / "literature" / "library.csv"
+        cls.root = Path(__file__).resolve().parents[1]
+        path = cls.root / "docs" / "literature" / "library.csv"
         with path.open(encoding="utf-8", newline="") as stream:
             cls.rows = list(csv.DictReader(stream))
 
@@ -35,6 +36,28 @@ class LiteratureLibraryTests(unittest.TestCase):
 
     def test_thesis_scale_library_has_at_least_sixty_sources(self):
         self.assertGreaterEqual(len(self.rows), 60)
+
+    def test_relevant_papers_have_traceable_reading_notes(self):
+        notes_dir = self.root / "docs" / "literature" / "notes"
+        for row in self.rows:
+            if row["reading_status"] in {"relevant sections read", "full text read"}:
+                note = notes_dir / f"{row['id']}.md"
+                self.assertTrue(note.is_file(), f"missing reading note for {row['id']}")
+                text = note.read_text(encoding="utf-8")
+                self.assertIn("Reading status:", text)
+
+    def test_at_least_thirty_core_entries_have_section_level_evidence(self):
+        by_id = {row["id"]: row for row in self.rows}
+        topic_path = self.root / "docs" / "literature" / "topic_map.csv"
+        with topic_path.open(encoding="utf-8", newline="") as stream:
+            core_ids = [row["id"] for row in csv.DictReader(stream) if row["tier"] == "core"]
+        strong = {
+            "relevant sections read",
+            "full text read",
+            "documentation page reviewed",
+        }
+        strong_core = [key for key in core_ids if by_id[key]["reading_status"] in strong]
+        self.assertGreaterEqual(len(strong_core), 30)
 
     def test_bibtex_has_exactly_one_key_for_every_library_row(self):
         bib_path = Path(__file__).resolve().parents[1] / "docs" / "literature" / "references.bib"

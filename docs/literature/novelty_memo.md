@@ -19,8 +19,11 @@ Details and a feature matrix are in `gap_map.md`.
 
 Recommended framing: the twirl-free gap (fractional gates cannot be twirled,
 so RB-type, layer-fidelity and Clifford-proxy guarantees do not apply) plus a
-decision-induced tolerance and strict finite-sample validity. G1 stays open
-until the forward-citation passes in `gap_map.md` Section 6 are complete.
+decision-induced tolerance and strict finite-sample validity. The first
+forward-citation pass for the three critical-overlap seeds did not change this
+classification; see `forward_citation_log.md`. The 30-core-entry reading-depth
+target is met. G1 stays open until the second citation pass and the remaining
+retrieval item in `gap_map.md` Section 6 are complete.
 
 ## Immediate source corrections
 

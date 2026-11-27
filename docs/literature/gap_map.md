@@ -1,8 +1,9 @@
 # Research-gap map after library expansion
 
 Status: WP1 working document, 2026-11-27. Based on 142 library entries
-(19 papers read at relevant-section level or deeper, three documentation pages
-reviewed, 108 abstract-only and 12 bibliographic-only). G1
+(34 papers read at relevant-section level or deeper, three documentation pages
+reviewed, 93 abstract-only and 12 bibliographic-only). Exactly 30 core entries
+are now at relevant-section-or-stronger evidence level. G1
 remains open; nothing here is a novelty claim. Wording follows AGENTS.md
 Section 2: no "first" or "novel".
 
@@ -63,8 +64,9 @@ Legend: Y = present, P = partial, N = absent, ? = not yet verified in full text.
   one pair once. Gap: a protocol that runs with only ISA circuits and virtual Z
   on a public platform, with replication (G6).
 - **G-H Platform evidence of a problem.** Independent users report fractional
-  RZZ behaving worse than expected (RYBOTYCKI2025, to be confirmed in full
-  text) while many recent works rely on it without gate-specific evidence
+  RZZ behaving worse than expected (RYBOTYCKI2025, a qualitative full-text
+  statement without a numerical RX--RZZ comparison) while many recent works
+  rely on it without gate-specific evidence
   (MONTANEZBARRERA2025, HUNG2025, WANG2025LCQAOA, AWUAH2026).
 
 ## 3. Candidate contribution statement (to replace README Section "What is and is not new")
@@ -105,9 +107,11 @@ the AGENTS.md rules require for any non-identifiability statement. It reuses
 
 ## 6. Remaining review work
 
-- Read CHAI2026 Sections on echo variants and DENG2026 decision rule in
-  full; confirm RYBOTYCKI2025's RZZ statement in full text.
 - Read arXiv:2611.20613 (blocked by rate limiting on 2026-11-27).
-- Forward-citation pass on RUDINGER2025, CHAI2026 and DENG2026.
-- Upgrade at least 30 core entries from abstract-only to relevant-sections
-  read before G1.
+- Run the second consecutive backward/forward citation pass required by the
+  review stopping rule. The first forward pass for RUDINGER2025, CHAI2026 and
+  DENG2026 is recorded in `forward_citation_log.md` and did not change the gap
+  classifications.
+- Reading-depth target met: 30 core entries are at relevant-section-or-stronger
+  evidence level. Schuirmann (1987) remains `abstract only` because the full
+  article was subscription-gated; it was not silently promoted.

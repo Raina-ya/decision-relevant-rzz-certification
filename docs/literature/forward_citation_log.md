@@ -1,0 +1,58 @@
+# Forward-citation review log
+
+Status: first pass complete for the three critical-overlap papers on
+2026-11-27. Index coverage is incomplete and absence of a retrieved citation
+is not evidence of novelty.
+
+## Method
+
+For each seed, search the exact title, arXiv identifier and author/title
+combination. Check at least two public citation or discovery indexes when
+available, then screen every resolvable citing title for decision-induced
+tolerance, strict finite-sample validity, native fractional RZZ evidence, and
+fixed-budget certification. Related-paper recommendations are not counted as
+forward citations unless the citing paper can be verified.
+
+## RUDINGER2025 - arXiv:2502.06698
+
+The first pass was previously logged as S028. It found `TIWARI2026`,
+`HURANT2024` and `DENEEVE2025`. These extend robust phase estimation toward
+noncommuting errors and Bayesian/adaptive processing but do not add a
+downstream-decision certificate. Classification unchanged: the RPE and
+ZI/IZ/ZZ inversion principle is prior art; Ch4-specific candidates remain
+narrower.
+
+## CHAI2026 - arXiv:2607.10249
+
+Exact-title and identifier searches were checked against arXiv discovery,
+SciRate and ResearchGate. SciRate and ResearchGate displayed zero resolved
+citations. No verifiable citing paper was retrieved. The paper itself remains
+critical prior art for control-branch slope separation and signed residual ZZ
+estimation.
+
+Sources checked:
+
+- https://arxiv.org/abs/2607.10249
+- https://scirate.com/?date=2026-07-16&page=95&range=31
+- https://www.researchgate.net/publication/409443962_Branch-resolved_Pauli-block_spectroscopy_of_residual_conditional_phase_in_two-qubit_gates
+
+## DENG2026 - arXiv:2609.27629
+
+Exact-title, identifier and author/title searches were checked against arXiv,
+SciRate, INSPIRE and general web discovery. SciRate displayed one citation
+signal, but no citing record could be resolved and verified from the available
+index pages; exact-title and identifier searches returned only the seed paper,
+mirrors, and related works. No new overlapping work was added from this pass.
+
+Sources checked:
+
+- https://arxiv.org/abs/2609.27629
+- https://scirate.com/?date=2027-01-22&page=75&range=182
+- https://inspirehep.net/authors/1483125
+
+## Consequence
+
+This pass did not change the C1-C3 classifications. It closes the previously
+listed first forward-citation action, but not G1: the review protocol requires
+a second consecutive backward/forward pass that adds no classification-changing
+study. The separate 30-core-entry reading-depth target is now met.
