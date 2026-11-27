@@ -33,7 +33,7 @@ lead to opposite decisions.
 | Power bounds, ADEMP pipeline | `analysis/power/`, `analysis/simulation/` | one-edge two-angle grid complete; G3 not evaluated |
 | Preflight, approval guard, pilot runners | `hardware/` | HW-P2 and HW-P3 exploratory pilots completed |
 | Exploratory hardware evidence | `results/hw_p2/`, `results/hw_p3/` | model limitations disclosed; not confirmatory |
-| Literature (142 sources), gap map | `docs/literature/` | G1 open; 34 papers read at relevant-section level or deeper; 30 core entries meet the depth target |
+| Literature (143 sources), gap map | `docs/literature/` | G1 open; 35 papers read at relevant-section level or deeper; 30 core entries meet the depth target |
 | Claim ledger and manuscript | `docs/claim_ledger.md`, `paper/` | unlocked source draft; not TeX-compiled |
 
 ## Run checks

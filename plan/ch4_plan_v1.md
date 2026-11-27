@@ -51,14 +51,15 @@ See `docs/literature/gap_map.md` for the feature matrix and sources.
 - G0 platform support: exploratory evidence obtained on `ibm_marrakesh` in
   HW-P2 (fractional RZZ exposure, ISA acceptance and timing). Formal gate
   closure has not been independently audited or recorded.
-- G1 literature novelty: open; 142 library sources, 34 papers read at
+- G1 literature novelty: open; 143 library sources, 35 papers read at
   relevant-section level or deeper, plus three IBM documentation pages. The
   reading-depth target is met with 30 core entries at relevant-section or
   stronger evidence level;
   bibliographic integrity tests do not by themselves verify scientific claims.
   The first forward-citation pass on RUDINGER2025, CHAI2026 and DENG2026 did
-  not change the classification. A second citation pass and one unresolved
-  retrieval item are required before G1 can pass.
+  not change the classification. The second pass added YOUSUF2026 and narrowed
+  generic C2/C5 language, so the stopping-rule counter reset. Another
+  no-change citation pass is required before G1 can pass.
 - G2 theory: L0-L2 identifiability, T1 directional error control, T2
   two-point sample lower bound and C7.1-C7.4 are drafts with exact checks where
   computational. Independent mathematical audit remains open.

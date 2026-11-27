@@ -1,8 +1,9 @@
 # Forward-citation review log
 
-Status: first pass complete for the three critical-overlap papers on
-2026-11-27. Index coverage is incomplete and absence of a retrieved citation
-is not evidence of novelty.
+Status: two passes run for the three critical-overlap papers on 2026-11-27.
+The second pass added one classification-relevant adjacent study, so the
+stopping-rule counter reset. Index coverage is incomplete and absence of a
+retrieved citation is not evidence of novelty.
 
 ## Method
 
@@ -52,7 +53,15 @@ Sources checked:
 
 ## Consequence
 
-This pass did not change the C1-C3 classifications. It closes the previously
-listed first forward-citation action, but not G1: the review protocol requires
-a second consecutive backward/forward pass that adds no classification-changing
-study. The separate 30-core-entry reading-depth target is now met.
+The first pass did not change the C1-C3 classifications. The second pass used
+fresh exact-title/identifier/feature searches and screened the reference chains
+of CHAI2026 and DENG2026. It also retrieved the formerly blocked
+arXiv:2611.20613 (`YOUSUF2026`). That paper controls a nominal false-positive
+level for same-backend self-baseline testing, models power and uses drift
+sentinels. It changes the boundary of generic C2/C5 language, although it does
+not provide a gate-residual or downstream-decision certificate.
+
+Because the second pass added a classification-relevant adjacent study, it is
+not a no-change pass and the stopping-rule counter resets. G1 needs another
+backward/forward pass with no classification-changing addition. The separate
+30-core-entry reading-depth target remains met.

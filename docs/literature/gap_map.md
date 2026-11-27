@@ -1,7 +1,7 @@
 # Research-gap map after library expansion
 
-Status: WP1 working document, 2026-11-27. Based on 142 library entries
-(34 papers read at relevant-section level or deeper, three documentation pages
+Status: WP1 working document, 2026-11-27. Based on 143 library entries
+(35 papers read at relevant-section level or deeper, three documentation pages
 reviewed, 93 abstract-only and 12 bibliographic-only). Exactly 30 core entries
 are now at relevant-section-or-stronger evidence level. G1
 remains open; nothing here is a novelty claim. Wording follows AGENTS.md
@@ -107,11 +107,9 @@ the AGENTS.md rules require for any non-identifiability statement. It reuses
 
 ## 6. Remaining review work
 
-- Read arXiv:2611.20613 (blocked by rate limiting on 2026-11-27).
-- Run the second consecutive backward/forward citation pass required by the
-  review stopping rule. The first forward pass for RUDINGER2025, CHAI2026 and
-  DENG2026 is recorded in `forward_citation_log.md` and did not change the gap
-  classifications.
+- Run another backward/forward citation pass required by the review stopping
+  rule. The second pass retrieved YOUSUF2026 and narrowed generic C2/C5
+  language, so it reset the no-change counter; see `forward_citation_log.md`.
 - Reading-depth target met: 30 core entries are at relevant-section-or-stronger
   evidence level. Schuirmann (1987) remains `abstract only` because the full
   article was subscription-gated; it was not silently promoted.

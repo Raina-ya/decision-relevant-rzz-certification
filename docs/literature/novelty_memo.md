@@ -21,9 +21,12 @@ Recommended framing: the twirl-free gap (fractional gates cannot be twirled,
 so RB-type, layer-fidelity and Clifford-proxy guarantees do not apply) plus a
 decision-induced tolerance and strict finite-sample validity. The first
 forward-citation pass for the three critical-overlap seeds did not change this
-classification; see `forward_citation_log.md`. The 30-core-entry reading-depth
-target is met. G1 stays open until the second citation pass and the remaining
-retrieval item in `gap_map.md` Section 6 are complete.
+classification; see `forward_citation_log.md`. A second pass retrieved
+YOUSUF2026, which narrows generic claims about controlled false positives,
+power and drift-aware three-class NISQ testing but does not supply a
+gate-residual downstream-decision certificate. The stopping-rule counter
+therefore reset. The 30-core-entry reading-depth target is met; G1 stays open
+until another no-change citation pass is complete.
 
 ## Immediate source corrections
 
