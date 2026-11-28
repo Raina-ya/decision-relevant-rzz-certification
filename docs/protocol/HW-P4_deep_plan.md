@@ -27,3 +27,17 @@ depth; finding that depth is the large-scale form of the chapter question.
 - Exact simulator for p-layer QAOA on up to 3 qubits with per-candidate
   residuals (cheap), light-cone simulator for larger subgraphs (later).
 - Dry runs, mock submission test, approval record.
+
+## Lessons from HW-P3 Amendment 1 (added 2026-11-28)
+
+- Gate-associated control-flip excess over the delay reference triggered
+  (family-wise, > 0.02) on 33 of 49 pairs and grows with k (14 rows at k = 1,
+  58 at k = 32). M0 should not be assumed beyond k = 16 without a reference.
+- Every HW-P4 probe block must interleave its elapsed-time-matched delay
+  reference in the same job (shuffled with the probes), not after it.
+- Pair choice: prefer pairs with no family-wise trigger for the depth-scan
+  QAOA test; keep (151, 152) only as the large-residual stress case and
+  report its model-adequacy status alongside every verdict.
+- The delay reference is angle-independent, so one reference block per job
+  serves all angles; record the RZZ duration used in the block metadata
+  instead of a placeholder theta.
