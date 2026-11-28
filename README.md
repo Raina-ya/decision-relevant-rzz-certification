@@ -33,6 +33,7 @@ lead to opposite decisions.
 | Power bounds, ADEMP pipeline | `analysis/power/`, `analysis/simulation/` | one-edge two-angle grid complete; G3 not evaluated |
 | Preflight, approval guard, pilot runners | `hardware/` | HW-P2 and HW-P3 exploratory pilots completed |
 | Exploratory hardware evidence | `results/hw_p2/`, `results/hw_p3/` | model limitations disclosed; not confirmatory |
+| Development manuscript | `paper/` | 16 pp., 142 cited works; HW-P3 delay reference shows gate-associated control flips on 33/49 pairs, so most chip-wide harmless verdicts are model-inadequate under OD11 |
 | Literature (143 sources), gap map | `docs/literature/` | G1 open; 35 papers read at relevant-section level or deeper; 30 core entries meet the depth target |
 | Claim ledger and manuscript | `docs/claim_ledger.md`, `paper/` | unlocked source draft; not TeX-compiled |
 
