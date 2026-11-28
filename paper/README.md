@@ -1,18 +1,15 @@
-# Paper build status
+# Paper build
 
-`main.tex` is an unlocked development manuscript. It follows the project
-section order and uses a two-column `article` layout with an `abbrv` numeric
-bibliography.
+`main.tex` is an unlocked development manuscript (two-column `article`,
+`abbrvnat` bibliography from `../docs/literature/references.bib`).
 
-The current environment has no detected `pdflatex`, `xelatex` or `bibtex`, so
-no compiled PDF is claimed. In a TeX-enabled environment, run from `paper/`:
+Figures are generated from repository data (read-only with respect to
+`results/`), then the paper is compiled from the repository root:
 
 ```text
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
+python -m paper.figures.generate_figures      # needs matplotlib
+cd paper && latexmk -pdf main.tex             # or pdflatex, bibtex, pdflatex x2
 ```
 
-Compilation and visual inspection are separate acceptance gates. Do not treat
-the source-only draft as a rendered or submission-ready paper.
+Compilation and visual inspection are separate acceptance gates. The compiled
+PDF and LaTeX intermediates are build products and are not committed.

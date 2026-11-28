@@ -1,136 +1,974 @@
 \documentclass[10pt,twocolumn]{article}
 
-\usepackage[a4paper,margin=0.72in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[a4paper,margin=0.70in,columnsep=0.23in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,array,tabularx}
+\usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
 
-\newcommand{\RZZ}{\mathrm{RZZ}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\RZZ}{R_{ZZ}}
+\newcommand{\ZZ}{Z\!Z}
+\newcommand{\ZI}{Z\!I}
+\newcommand{\IZ}{I\!Z}
 \newcommand{\evidence}[1]{\textnormal{[#1]}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\code}[1]{\texttt{#1}}
 
-\title{Decision-Relevant Certification of Native Fractional RZZ Gates}
+\title{Decision-Relevant Certification of Native Fractional $R_{ZZ}$ Gates}
 \author{Zhen-Jun Liu}
-\date{Development draft, 2026-11-27}
+\date{Development manuscript, 2026-11-27}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study whether coherent residual error in a native fractional
-$\RZZ(\theta)$ gate is harmless, harmful, or statistically inconclusive for a
-fixed downstream candidate-selection decision.  The development framework
-combines angle-local phase probes, finite-sample confidence sets, a
-decision-induced tolerance, model diagnostics, and a three-outcome rule.  An
-exploratory pilot on IBM hardware established platform feasibility but
-triggered model-inadequacy diagnostics; all pilot certificates were therefore
-inconclusive.  Seeded development simulations identify informative regimes
-for the proposed rule while also showing weak sensitivity to small visibility
-curvature.  The literature, theory, diagnostics, and power gates remain open,
-so this draft makes no confirmatory hardware or novelty claim.
+Average gate metrics do not determine whether coherent error changes a
+downstream discrete decision.  We formulate an angle-local residual model for
+native fractional $R_{ZZ}(\theta)$ gates, estimate signed $ZZ$ and local-$Z$
+components with repeated four-phase probes, and project simultaneous
+finite-sample confidence sets through an exact $p=1$ QAOA MaxCut decision
+functional.  The resulting rule reports harmless, harmful, or inconclusive;
+under its stated coverage assumptions, either directional error is bounded by
+the allocated error probability.  Exact constructions show that an order-eight
+sign/conjugation group preserves every spectral gate metric considered here
+while reversing named QAOA decisions.  Seeded development simulations expose
+the power cost of conservative projection.  Exploratory pilots on
+\code{ibm\_marrakesh} found no harmful physical pair.  However, matched-delay
+analysis found gate-associated control-flip excess in 167 of 2352
+family-wise-adjusted pair--angle--depth--role cells across 33 of 49 pairs,
+growing with repetition depth.  Consequently, widespread population transfer
+makes most chip-wide harmless verdicts model-inadequate under the prespecified
+diagnostic policy.  The hardware evidence is exploratory, backend- and
+time-specific, and does not constitute a confirmatory certificate.
 \end{abstract}
 
 \section{Introduction}
-Average and twirled gate metrics need not determine a downstream decision when
-the residual error is coherent.  This distinction is especially relevant to
-continuously parameterized native gates, for which the implemented angle is
-part of the decision circuit.  Prior work supplies robust phase-estimation
-ideas, branch-resolved phase probes, structured diagonal learning, and
-three-outcome classification mechanics
-\cite{RUDINGER2025,CHAI2026,DENG2026}.  The candidate contribution examined
-here is their integration with a nonlinear decision-induced tolerance and
-strict finite-sample projection for native fractional $\RZZ$ gates.  This
-positioning remains preliminary because the G1 review is open.
+\label{sec:introduction}
 
-\section{Methodology}
-At each decision angle, the coherent diagonal residual is modeled as
+Quantum characterization usually compresses a physical implementation into a
+fidelity, error rate, or distance.  Randomized benchmarking (RB), cycle
+benchmarking, gate-set tomography (GST), robust phase estimation, direct
+fidelity estimation, and related protocols answer distinct and useful
+questions\cite{KNILL2007,MAGESAN2010,WALLMAN2014,BLUMEKOHOUT2013,KIMMEL2015,
+RUDINGER2017,PROCTOR2018,ERHARD2019,PROCTOR2021}; surveys and tutorials organize
+these tools by the guarantee each provides\cite{EISERT2020,KLIESCH2021,
+HASHIM2025}.  Their summaries need not,
+however, determine a discrete application decision.  A coherent residual can
+have the same magnitude but the opposite sign, and that sign can move two
+candidate objective values in opposite directions.  An angle-averaged metric
+discards still more information when the residual varies across the native
+fractional-angle family.
+
+This distinction is operational for IBM Heron processors.  Fractional-gate
+workflows expose continuously parameterized two-qubit rotations, subject to
+platform and compilation constraints\cite{IBM-FRACTIONAL,
+IBM-FRACTIONAL-TUTORIAL,IBM-QPU-INFO,JAVADIABHARI2024}, and recent studies already
+use native fractional $R_{ZZ}$ for QAOA, Trotterized dynamics, and quantum
+walks on IBM hardware\cite{MONTANEZBARRERA2025,WANG2025LCQAOA,HUNG2025,
+AWUAH2026}.  One of them reports that the fractional $R_{ZZ}$ performed
+markedly worse than the fractional $R_X$ in its experiments\cite{RYBOTYCKI2025}.  Current documentation
+describes an $R_{ZZ}$ error averaged over angles rather than a decision-specific
+guarantee.  The appropriate question is therefore not whether a reported gate
+error is small in isolation, but whether uncertainty about the signed,
+angle-local residual is small enough to protect a fixed downstream choice.
+
+QAOA provides a controlled setting for that question.  Its objective and
+candidate ranking can be sensitive to coherent parameter error
+\cite{FARHI2014,WANG2018FERMION,QUIROZ2021,DONG2019,XUE2021,HARRIGAN2021,
+STILCKFRANCA2021,BLEKOS2024,BARRON2024,CROOKS2018,ZHOU2018,CAMPOS2021}, and its
+degradation under stochastic and hardware-specific noise has been modeled and
+fitted\cite{MARSHALL2020,VIKSTAL2023,TJANDRA2026}.  Application-oriented benchmarks and
+decision-risk analyses likewise show why task performance cannot be replaced
+by a device-level scalar\cite{LUBINSKI2021,ALAM2019,WANG2020NIBP,
+SCAVINO2026}.  Our scope is narrower: two prespecified $p=1$ candidate circuits,
+a fixed shot budget, and a gate-residual confidence set qualified by explicit
+model diagnostics.
+
+The study makes the following scoped contributions.  Each is a development
+claim; the literature and mathematical-audit gates remain open.
+\begin{enumerate}
+  \item We define a decision-induced tolerance through the signed exact QAOA
+  gap rather than through a gate-distance threshold.  A simultaneous residual
+  confidence set is projected to an interval for that gap.
+  \item We give a three-outcome rule whose false harmless and false harmful
+  probabilities are bounded whenever the projected interval has uniform
+  coverage.  The generic interval-in-tolerance and unresolved-outcome
+  mechanics are established statistical ideas\cite{SCHUIRMANN1987,BERGER1996,
+  LAKENS2017,LAKENS2018,ARBORETTI2018,EGGERS2026}; the candidate contribution is
+  their strict finite-sample composition with this gate model and nonlinear
+  decision functional.
+  \item We give a pair-specific information lower bound for the number of
+  independent records needed to separate a named harmless point from a named
+  unsafe point.  It is a necessary bound, not a solved composite minimax rate.
+  \item We construct equal-spectral-metric residuals with opposite decisions.
+  This establishes, on named exact instances, that neither a per-angle nor an
+  angle-averaged spectral metric is sufficient for the downstream choice.
+  \item We report exploratory isolated-chain and chip-wide native fractional
+  $R_{ZZ}$ pilots.  Their central result is model inadequacy, not a harmless
+  hardware certificate.
+\end{enumerate}
+
+The probe principle itself is prior art.  Robust phase estimation can invert
+commuting $ZI/IZ/ZZ$ generators\cite{RUDINGER2025}; branch-resolved Pauli-block
+spectroscopy separates a conditional phase through opposite control-branch
+slopes\cite{CHAI2026}; and generalized diagonal-gate equivalence testing uses
+matched Ramsey references, simultaneous confidence, and a separate model
+rejection outcome\cite{DENG2026}.  Our twirl-free regime, delay-matched local
+phase separation, decision-induced tolerance, finite-sample interval
+construction, and decision-projection lower bound define the remaining
+candidate gap.  Because the systematic review stopping rule has not yet been
+met, we do not make a definitive originality claim.
+
+\section{Related work}
+\label{sec:related}
+
+\subsection{Gate characterization and benchmarking}
+
+RB estimates an average decay under a sampling group, with extensions for
+interleaving, leakage, unitarity, simultaneous execution, and non-Clifford
+structure\cite{MAGESAN2010,WALLMAN2014,HARPER2019,HELSEN2019,TORNOW2022,
+WALLMAN2014LEAKAGE,WALLMAN2015UNITARITY,SHELDON2015,CROSS2015,GAMBETTA2012,
+HARPER2016,ONORATI2018,HASHAGEN2018,DIRKSE2018,KONG2021,COMBES2017,HELSEN2021,
+HOTHEM2024}, and its assumptions on gate dependence, noise correlations, and
+leakage have been analyzed in detail\cite{EPSTEIN2013,BALL2015,WALLMAN2017,
+WOOD2017,MUHONEN2014}.  Cycle and
+layer-oriented methods retain more circuit context and scale to larger
+devices\cite{ERHARD2019,PROCTOR2021,POLLORENO2023,MCKAY2023LF,PROCTOR2022CAP}.
+RB model violations, temporal drift, and context dependence remain relevant
+when a certificate is transferred from a probe to an application
+\cite{FOGARTY2015,PROCTOR2020DRIFT,SAROVAR2020,SUNDARESAN2020,ZHAO2022,
+DASGUPTA2024,DASGUPTA2021}.
+
+Randomized compiling tailors coherent error into stochastic Pauli
+noise\cite{WALLMAN2015}, and when that premise holds, Clifford proxy circuits
+can predict the fidelity of general circuits\cite{MERKEL2025}.  Native
+fractional angles fall outside that twirling premise, which is the regime of
+this work.  An average-fidelity report also constrains worst-case coherent
+error only weakly\cite{SANDERS2016,KUENG2016}; input-dependent fidelity
+deviation can tighten the worst-case bound\cite{CHO2026}, and the distance of
+a shallow circuit to the identity can be approximated classically in
+restricted settings\cite{BRAVYI2024}.  Those results target generic
+worst-case metrics; Section~\ref{sec:theory} instead asks what a metric
+implies for one fixed decision.
+
+GST and self-consistent tomography estimate richer process models but introduce
+gauge, dimension, sample, and model-selection questions
+\cite{BLUMEKOHOUT2013,BLUMEKOHOUT2012,NIELSEN2020,FLAMMIA2011,
+FIGUEROAROMERO2021,FIGUEROAROMERO2022,EPSTEIN2024,WYSOCKI2026}.  A GST analysis has
+certified, at stated confidence, that operations met a generic diamond-norm
+threshold\cite{BLUMEKOHOUT2017}, and finite-sample confidence regions for
+states and for derived figures of merit are available\cite{CHRISTANDL2012,
+FAIST2016}; the present tolerance is instead induced by a downstream
+decision.  Dimension-bounded and sample-efficient
+gate verification provide alternative confidence-qualified routes
+\cite{ZHANG2021,NOLLER2024,MIKLIN2026,SHAFFER2022,BARBERARODRIGUEZ2026}.  Direct or compressed
+learning methods can reduce measurement cost under structural assumptions
+\cite{FLAMMIA2021,HUANG2022LEARN,CHEN2023LEARN,HANGLEITER2024}.  None of these
+generic summaries alone supplies the signed, angle-specific decision gap used
+below.
+
+\subsection{Coherent phase estimation and native fractional gates}
+
+Ramsey and robust phase-estimation protocols amplify coherent phase while
+managing branch ambiguity\cite{HIGGINS2007,KIMMEL2015,RUDINGER2017,
+RUDINGER2025}.  Adaptive and Bayesian estimation can improve allocation or
+posterior precision\cite{GRANADE2012,GRANADE2014,GRANADE2016,MORELLI2026},
+while recent extensions examine noncommuting errors and alternative processing
+\cite{TIWARI2026,HURANT2024,DENEEVE2025}.  Repetition amplifies a coherent phase
+with Heisenberg-like scaling until decoherence dominates\cite{GIOVANNETTI2011},
+and consistency checks for robust phase estimation can flag a failed estimate
+without proving that a surviving estimate is correct\cite{RUSSO2020}; our
+model-adequacy gate adopts the same asymmetric reading.  We instead retain a fixed-depth
+ladder and a confidence-set branch rule: ambiguous branches stay ambiguous.
+
+Parameterized two-qubit gates have been characterized on several platforms,
+including continuously tunable and fractional entanglers
+\cite{MCKAY2017,FOXEN2020,LACROIX2020,EARNEST2021,SUNG2021,STEHLIK2021,
+SHAFFER2022,LAZAR2022,YALE2025,YALE2024,SCARATO2025}, and angle-dependent error
+within such families is already exploited by noise-aware
+compilation\cite{YALE2024}.  The present work does not use pulse access.
+It treats the public-cloud native operation and its transpiled ISA circuit as
+the experimental object.
+
+\subsection{Finite-sample and decision-aware inference}
+
+Equivalence testing distinguishes evidence of practical equivalence from a
+failure to detect difference\cite{SCHUIRMANN1987,BERGER1996,LAKENS2017,
+LAKENS2018,ARBORETTI2018}.  Classification testing and abstaining decisions
+make the unresolved region explicit\cite{EGGERS2026,SUGIYAMA2015,LINDLEY1998}.
+Quantum functional testing frames device acceptance as a decision on channel
+parameters\cite{MILAZZO2023}, screening designs trigger full characterization
+only after a significant change\cite{CHEN2026SCREEN}, and a review of
+error-mitigation benchmarks found that inferential reporting and drift
+control are often missing\cite{KOSTER2026}.
+In quantum settings, finite-sample confidence can be based on exact binomial,
+concentration, or time-uniform constructions\cite{HOEFFDING1963,CLOPPER1934,
+BROWN2001,HOWARD2021,WAUDBYSMITH2024,RAMDAS2023}.  We use conservative
+Hoeffding rectangles because their joint coverage is transparent; tighter
+intervals are an important extension.
+
+Readout symmetrization and model-aware mitigation can improve measured
+contrasts but do not by themselves establish a residual-gate model
+\cite{SMITH2021,VANDENBERG2022TREX,NATION2021}.  Noise-aware testing of NISQ
+programs has also used self-baselines, controlled false-positive rates, power
+models, drift sentinels, and inconclusive outcomes\cite{YOUSUF2026,LI2026QST}.
+Those methods are adjacent comparators: they do not project a signed native
+$R_{ZZ}$ residual through the fixed downstream decision studied here.
+
+\section{Setting and error model}
+\label{sec:model}
+
+\subsection{Angle-local residual model}
+
+At requested native angle $\theta$, the ideal gate is
 \begin{equation}
- U_e=\exp[-i(\epsilon ZZ+aZI+bIZ)/2].
+ R_{ZZ}(\theta)=\exp(-i\theta ZZ/2).
 \end{equation}
-Control-state differencing identifies $\epsilon$ under the stated model;
-matched delays and role reversal separate the two local phases
-\evidence{theory, draft}.  Four analysis phases produce a confidence rectangle
-for the in-phase and quadrature contrasts.  Hoeffding bounds and a union bound
-give a finite-sample circular phase set and a contrast-amplitude interval
-\cite{HOEFFDING1963}.
+After removing global phase, the primary coherent model is
+\begin{equation}
+\begin{aligned}
+ \widetilde R_{ZZ}(\theta)&=R_{ZZ}(\theta)E(e_\theta),\\
+ E(e)&=\exp[-i(\eps ZZ+aZI+bIZ)/2],
+\end{aligned}
+ \label{eq:m0}
+\end{equation}
+where $e_\theta=(\eps_\theta,a_\theta,b_\theta)$.  The three Pauli products
+span the traceless diagonal two-qubit Lie algebra, so Eq.~\eqref{eq:m0}
+represents every diagonal coherent two-qubit residual up to global phase
+\evidence{theory, draft}.  It excludes non-diagonal population transfer,
+leakage, context dependence, non-Markovian behavior, and candidate-dependent
+noise.  Residuals are angle-local: no cross-angle linearity is assumed in the
+certificate.
 
-Let $\gamma(e)$ be the signed decision gap and $m\geq0$ the harmless margin.
-Given a uniformly valid interval $[L,U]$, the rule reports harmless if
-$L\geq m$, harmful if $U<0$, and inconclusive otherwise.  A wrong directional
-claim implies noncoverage, so its probability is at most the allocated error
-level \evidence{theory, draft}.  A named harmless/unsafe pair also yields a
-Bretagnolle--Huber necessary sample bound; this is pair-specific and not yet a
-matching characterization of the composite optimum.
+\subsection{Decision functional}
 
-\section{Experiment Setup}
-The unlocked development decision family contains two- to four-qubit
-$p=1$ MaxCut instances.  The prospective two-angle study uses only the
-single-edge sign-sensitive instance, with independent confidence boxes at its
-two decision angles.  It evaluates 1,000 seeded trials per cell at 500, 1,000,
-2,000, and 4,000 shots per phase.  Diagnostic calibration uses 2,000 trials per
-scenario and a family-wise development allocation of $\alpha_{\rm diag}=0.05$.
+For graph $G=(V,E)$, let
+\begin{equation}
+ C_G=\sum_{(u,v)\in E}\frac{I-Z_uZ_v}{2}
+\end{equation}
+be the MaxCut observable.  A $p=1$ candidate $x=(\beta,\boldsymbol\theta)$
+prepares $|\psi_x(e)\rangle$ from $|+\rangle^{\otimes |V|}$ using one cost
+layer and one mixer layer.  For two candidates $x_A,x_B$, define the ideal
+orientation $s=\operatorname{sign}(f_A(0)-f_B(0))$, where
+$f_i(e)=\langle\psi_{x_i}(e)|C_G|\psi_{x_i}(e)\rangle$, and define
+\begin{equation}
+ \gamma(e_A,e_B)=s\{f_A(e_A)-f_B(e_B)\}.
+ \label{eq:gamma}
+\end{equation}
+Thus $\gamma>0$ preserves the ideal ordering, $\gamma<0$ reverses it, and a
+prespecified $m\geq0$ defines the harmless set $\{\gamma\geq m\}$.  Candidate
+residuals are separate because the candidates generally use different native
+angles.
 
-The exploratory HW-P2 pilot used \texttt{ibm\_marrakesh} under a separate
-owner-approved pilot lock.  Its evidence label is
-\evidence{hardware-locked, exploratory pilot HW-P2}; it is not a G5 run.
+Table~\ref{tab:instances} records the unlocked development instances.
+Negative ideal gaps merely determine $s$; all classification uses the oriented
+$\gamma$.  Every value is computed by exact state-vector enumeration
+\evidence{exact, development}.
 
-\section{Results}
-Exact development witnesses show that equal average gate fidelity can coexist
-with opposite decisions on named instances \evidence{exact, development},
-consistent with the known separation between average and worst-case coherent
-error metrics \cite{KUENG2016}.
+\begin{table*}[t]
+\centering
+\caption{Development decision instances.  Angles and margins are exact-file
+values rounded only for display; the analysis uses full precision.}
+\label{tab:instances}
+\begin{tabular}{lcccccc}
+\toprule
+Instance & qubits & edges & $\theta_A$ & $\theta_B$ & ideal gap & margin $m$\\
+\midrule
+path-2q & 2 & 1 & 0.611862 & 1.347950 & $-0.420363$ & 0.210181\\
+path-2q-sign & 2 & 1 & $\pi/16$ & $\pi/8$ & $-0.150227$ & 0.075113\\
+path-3q & 3 & 2 & 1.505789 & 0.564761 & 0.154577 & 0.077289\\
+path-4q & 4 & 3 & 0.243278 & 1.457147 & $-0.334802$ & 0.167401\\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-In the diagnostic simulation, the M0 null triggered in 0 of 2,000 trials
-(95\% Wilson upper bound 0.00192).  Detection was 98.4\% for a control-flip
-rate of 0.03 and 87.3\% for phase curvature 0.005, but only 22.0\% for
-visibility curvature 0.010 \evidence{sim, development}.  Non-triggering is
-therefore not evidence that exponential visibility decay is valid.
+\section{Theory}
+\label{sec:theory}
 
-For the sign-sensitive prospective grid, a harmful residual $\epsilon=-0.4$
-was certified in 100\% of trials at 4,000 shots per phase.  At $\epsilon=0$,
-the harmless rate was 95.1\% at the same budget.  A separated harmless value
-$\epsilon=0.1$ reached 100\% observed power at 2,000 shots per phase.  The true
-gray-zone value $\epsilon=-0.2$ remained inconclusive at every tested budget
-\evidence{sim, development}.
+\subsection{Three-outcome certificate}
 
-HW-P2 exposed native fractional $\RZZ$ and all submitted circuits passed the
-stored ISA checks.  Nevertheless, the model diagnostic triggered, and all
-three pilot certificates were reported as inconclusive (model-inadequate)
+Let data $D$ produce an interval $C(D)=[L(D),U(D)]$ for $\gamma$ with
+uniform coverage at least $1-\alpha_{\rm work}$ over the stated model.  The
+decision rule is
+\begin{equation}
+ \delta(D)=
+ \begin{cases}
+  \text{harmless},&L(D)\geq m,\\
+  \text{harmful},&U(D)<0,\\
+  \text{inconclusive},&\text{otherwise}.
+ \end{cases}
+ \label{eq:rule}
+\end{equation}
+
+\begin{theorem}[Directional error control]
+\label{thm:rule}
+Assume $\inf_\gamma\Prob_\gamma\{\gamma\in C(D)\}\geq
+1-\alpha_{\rm work}$ and $\alpha_{\rm work}\leq\alpha_c$.  Then
+\begin{align}
+ \sup_{\gamma<m}\Prob_\gamma\{\delta=\mathrm{harmless}\}&\leq\alpha_c,\\
+ \sup_{\gamma\geq0}\Prob_\gamma\{\delta=\mathrm{harmful}\}&\leq\alpha_c.
+\end{align}
+\end{theorem}
+\begin{proof}
+If $\gamma<m$ and $L\geq m$, then $L>\gamma$, so the interval misses
+$\gamma$.  If $\gamma\geq0$ and $U<0$, then $U<\gamma$, again implying
+noncoverage.  Each error event is therefore contained in the noncoverage
+event.  \evidence{theory, draft}
+\end{proof}
+
+The theorem does not bound the inconclusive probability.  Power additionally
+requires the interval width to be smaller than the distance from the relevant
+boundary.  It also inherits every condition of the confidence construction;
+an empirically calibrated or pointwise interval cannot be substituted without
+changing the claim.
+
+\subsection{Projection from residual boxes}
+
+Suppose simultaneous confidence boxes are available for every edge and
+candidate.  Since $\|C_G\|\leq |E|$ and an error coordinate enters through
+$\exp(-ixP/2)$ with $\|P\|=1$, one candidate expectation is
+$|E|$-Lipschitz in each coordinate.  Hence
+\begin{equation}
+ |\gamma(e)-\gamma(e')|\leq 2|E|\,\|e-e'\|_1
+ \label{eq:lipschitz}
+\end{equation}
+when both candidates share the same box, with the obvious sum of separate
+candidate radii otherwise.  If $\gamma(0)\geq m$, the $L_1$ ball of radius
+$(\gamma(0)-m)/(2|E|)$ is a conservative inner tolerance set
+\evidence{theory, draft}.
+
+We also use a certified grid bound.  For each candidate, evaluate the exact
+expectation on a tensor grid inside its residual box.  Every point in a grid
+cell lies within the sum of half-cell widths of a grid point, so adding the
+Lipschitz remainder bounds the full box.  Subtracting the two candidate ranges
+gives $[L,U]$.  The bound remains valid for any grid density; in the HW-P2
+analysis it was approximately three times narrower than the one-point
+Lipschitz construction \evidence{sim, development}.  This factor is an
+empirical comparison on the stored boxes, not a universal rate.
+
+\subsection{Spectral-metric insufficiency}
+
+For $z_1,z_2\in\{+1,-1\}$, the eigenphase generator of $E(e)$ is
+$\phi_e(z_1,z_2)=\eps z_1z_2+az_1+bz_2$.  Let $G$ be generated by
+\begin{equation}
+ (\eps,a,b)\mapsto(s_1s_2\eps,s_1a,s_2b),\quad s_i\in\{\pm1\},
+ \qquad e\mapsto-e.
+\end{equation}
+This group has order eight.
+
+\begin{lemma}[Spectral invariance]
+Every $g\in G$ either permutes the eigenvalue multiset of $E(e)$ or maps it to
+its complex conjugate.  Therefore any figure of merit depending only on that
+multiset up to conjugation is invariant on the orbit.
+\end{lemma}
+\begin{proof}
+The sign map is induced by relabeling $z_i\mapsto s_i z_i$; global negation
+conjugates every eigenvalue.  The claim follows for average and process
+fidelity, operator and unitarily invariant distances to identity, and the
+unitary-channel diamond distance.  \evidence{theory, draft}
+\end{proof}
+
+For dimension four, the average gate fidelity is
+\begin{equation}
+ F_{\rm avg}(e)=\frac{|\operatorname{Tr}E(e)|^2/4+1}{5}.
+\end{equation}
+Exact witnesses show the operational consequence.  On path-3q, residuals
+$(-0.25,0,0)$ and $(+0.25,0,0)$ both have $F_{\rm avg}=0.98756497$, yet give
+$\gamma=0.352576$ and $-0.032567$, respectively.  On path-4q they give
+$\gamma=0.685034$ and $-0.031648$.  On path-2q-sign, $\eps=+0.28$ gives
+$\gamma=0.315004\geq m=0.075113$, whereas $\eps=-0.28$ gives
+$\gamma=-0.026252$, with equal $F_{\rm avg}=0.98442218$
+\evidence{exact, development}.  Averaging a spectral metric over $\theta$
+cannot repair the insufficiency because the same orbit map can be applied at
+every angle.  Figure~\ref{fig:c7} traces the full orbit for path-2q-sign.
+The construction does not say that every instance is
+sign-sensitive: an exact grid search found no such orbit crossing for path-2q
+inside $|\eps|,|a|,|b|\leq0.6$ at step 0.05.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/c7_sign_witness.pdf}
+\caption{Spectral-metric insufficiency on path-2q-sign.  A common $ZZ$
+residual $\eps$ (with $a=b=0$) moves the signed gap linearly through both the
+margin and zero, while $F_{\rm avg}$ is even in $\eps$.  The witnesses
+$\eps=\pm0.28$ share $F_{\rm avg}=0.98442$ but give a harmless and a reversed
+decision. \evidence{exact, development}.}
+\label{fig:c7}
+\end{figure}
+
+\subsection{Decision-cost lower bound}
+
+Fix a harmless point $h$ and an unsafe point $u$, and let $A$ denote the event
+that any procedure reports harmless after $N$ independent records.  Require
+$P_u(A)\leq\alpha_c$ and $P_h(A)\geq1-\beta$.  Bretagnolle--Huber yields
+\begin{equation}
+ P_u(A)+P_h(A^c)\geq\frac12
+ \exp\{-N D_{\mathrm{KL}}(P_h\|P_u)\}.
+\end{equation}
+Therefore, when $\alpha_c+\beta<1/2$,
+\begin{equation}
+ N\geq
+ \frac{\log[1/\{2(\alpha_c+\beta)\}]}
+ {D_{\mathrm{KL}}(P_h\|P_u)}.
+ \label{eq:lower}
+\end{equation}
+For Bernoulli records the denominator is $\mathrm{kl}(p_h,p_u)$; if it is
+zero, no number of those records separates the named pair under both
+requirements.  Equation~\eqref{eq:lower} is pair-specific, iid, and necessary.
+The repository has not optimized the hardest pair over the complete
+four-phase experiment, so it is not a matching characterization of the
+composite optimum \evidence{theory, draft}.
+
+\section{Probe design and statistics}
+\label{sec:probe}
+
+\subsection{Control-state switching and role reversal}
+
+Prepare the target on the equator and the control in $|c\rangle$, repeat the
+native gate $k$ times, then measure the target in one of four analysis phases.
+For $z_c=(-1)^c$, restriction of Eq.~\eqref{eq:m0} to the control branch gives
+a target phase slope $z_c(\theta+\eps)+a$ when qubit 1 is the target.  The term
+acting only on the control is a branch-global phase.  Differencing the two
+control slopes identifies the signed $\eps$; averaging identifies the target
+local phase plus any frame detuning.  Swapping target and control exchanges
+$a$ and $b$\cite{RUDINGER2025,CHAI2026}.
+
+A matched delay with the same duration as $k$ native gates estimates the frame
+contribution.  Without it, $(a,\delta\tau)$ and
+$(a+\Delta,\delta\tau-\Delta)$ are observationally equivalent.  This is an
+identifiability boundary, not merely a precision issue
+\evidence{theory, draft}.  Virtual-$Z$ analysis changes the measurement frame
+without adding a physical pulse.  Four-phase cycling also reduces sensitivity
+to a constant asymmetric-readout offset, while interval construction retains
+the observed contrast scale\cite{SMITH2021,VANDENBERG2022TREX}.
+
+\subsection{Finite-sample phase sets and unwrapping}
+
+For each of four signed binomial means, a two-sided Hoeffding interval is
+formed after Bonferroni allocation.  Their Cartesian product gives a rectangle
+for the in-phase and quadrature contrasts $(X,Y)$.  Enclosing it by a disk and
+projecting that disk onto the unit circle gives a circular phase set.  If the
+disk contains the origin, the phase is the full circle rather than an invented
+angle.
+
+The repetition ladder $k\in\{1,2,4,8,16,32\}$ amplifies a per-gate slope.
+Unwrapping intersects each circular set for $kx$ with the current linear prior
+for $x$.  Exactly one compatible integer branch refines the interval; zero
+branches are inconsistent and multiple branches are ambiguous.  The
+implementation therefore preserves branch uncertainty.  HW-P2 also recorded
+$k=64$; HW-P3 stopped at 32 after the isolated pilot exposed model failure at
+large depth.
+
+\subsection{Model-adequacy gate}
+
+OD11 separates interval width from model failure.  If any primary diagnostic
+triggers, the decision output is forced to \emph{inconclusive
+(model-inadequate)}.  If no diagnostic triggers but one is inconclusive, the
+decision remains inconclusive.  ``Not triggered'' means only that the named
+test did not reject the model at its allocated level.
+
+The diagnostic families are: (i) $Z$ conservation of the nominally fixed
+control, with a one-sided Hoeffding interval and allowed flip rate; (ii)
+feasibility of one phase slope across $k$; and (iii) feasibility of log-linear
+contrast decay.  The development allocation divides
+$\alpha_{\rm diag}=0.05$ among the three families and then across depths.
+Matched control-$|1\rangle$ delay circuits distinguish idle relaxation from
+additional gate-associated population transfer, but in HW-P3 those references
+were acquired after observing the original diagnostic results and are
+therefore sensitivity analyses.
+
+\subsection{Prospective power}
+
+The G3 development grid uses path-2q-sign, two independent angle-local boxes,
+visibility 0.85, readout scale 0.94, readout offset $-0.03$, and 1000 seeded
+trials per cell.  Total $\alpha=0.05$ is divided across angles, six slopes,
+five repetition depths, and four phase means.  Figure~\ref{fig:g3} shows the
+sharp transition caused by the conservative projection.  At 4000 shots per
+phase, the harmful $\eps=-0.4$ alternative was classified harmful in all 1000
+trials, while $\eps=0$ was classified harmless in 95.1\% (Wilson interval
+$[0.9358,0.9627]$).  The separated harmless alternative $\eps=0.1$ reached
+100\% observed harmless rate at 2000 shots per phase; the gray-zone
+$\eps=-0.2$ remained inconclusive at all budgets \evidence{sim, development}.
+No directional error was observed; the cellwise zero-event Wilson upper bound
+was 0.00383.  These are Monte Carlo summaries under the named generator, not
+theorem or hardware frequencies.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/g3_development_power.pdf}
+\caption{The conservative development certificate becomes informative only
+after a budget-dependent transition.  The gray-zone curve reports the
+inconclusive rate; the others report the correct directional verdict.
+\evidence{sim, development}.}
+\label{fig:g3}
+\end{figure}
+
+At the HW-P2 linear cost estimate of 0.28 ms per shot, 240 probe circuits imply
+33.6, 67.2, 134.4, and 268.8 QPU s across the four budgets.  These estimates
+exclude diagnostics, job overhead, queueing, and depth dependence.  G3 remains
+unevaluated because multi-edge alternatives, diagnostic cost, drift, and an
+independent audit are absent.
+
+\section{Simulation study}
+\label{sec:simulation}
+
+The simulation follows the ADEMP structure\cite{MORRIS2019}: aims, data-generating mechanisms,
+estimands, methods, and performance measures are explicit.  The aims are joint
+M0 coverage, interval availability, verdict probabilities, and the two
+protected directional errors.  Binomial four-phase observations are generated
+from named residual slopes, visibility loss, and asymmetric readout.  The
+estimands are $e=(\eps,a,b)$ and the exact $\gamma$.  The method comprises
+Bonferroni-Hoeffding rectangles, branch-safe unwrapping, M0 interval
+arithmetic, decision projection, and Eq.~\eqref{eq:rule}.
+
+Diagnostic calibration used 2000 seeded trials per scenario.  Four-phase
+counts were 16000 per phase and depth, while the $Z$ diagnostic used 32000
+shots.  Under the named M0 null, 0 of 2000 trials triggered (Wilson upper bound
+0.00192).  A control-flip alternative of 0.03 triggered in 98.4\%
+$[0.9775,0.9886]$, and phase curvature 0.005 triggered in 87.3\%
+$[0.8572,0.8864]$.  Visibility curvature 0.010 triggered in only 22.0\%
+$[0.2024,0.2387]$, while curvature 0.005 was not detected
+\evidence{sim, development}.  These large counts arise from conservative sets
+and are not a recommended hardware budget.  The weak visibility result is why
+non-triggering cannot be described as evidence that exponential contrast decay
+is correct.
+
+The one-edge G3 grid had 100\% interval availability and observed joint M0
+coverage in every cell; the Wilson interval for 1000 of 1000 is
+$[0.9962,1]$ \evidence{sim, development}.  Because the generator satisfies the
+fitted model and shares the residual across angles, this is a plumbing and
+power study, not a broad robustness assessment.  Angle-dependent alternatives,
+non-diagonal errors, and time drift are deliberately outside this simulation.
+
+\section{Exploratory hardware pilots}
+\label{sec:hardware}
+
+Both pilots used \code{ibm\_marrakesh}, an IBM Heron processor, through
+SamplerV2 with fractional gates enabled.  The submitted ISA circuits retained
+the requested $R_{ZZ}$ count, angle, and physical pair; dynamical decoupling
+and twirling were disabled.  These runs were separately approved exploratory
+pilots under internal locks.  They are not the confirmatory G5 experiment.
+
+\subsection{HW-P2: isolated chain 53--54--55}
+
+The selection rule chose chain 53--54--55, with pair A $(53,54)$ and pair B
+$(54,55)$.  Runs occurred from 05:58 to 06:29 UTC on 2026-11-27.  The two
+accounts consumed 437 and 433 QPU s; measured execution cost was approximately
+0.28 ms per shot.  The target exposed native $R_{ZZ}$ on both pairs with
+reported errors $1.34\times10^{-3}$ and $1.16\times10^{-3}$ and duration
+68 ns.  Every submitted circuit passed the stored ISA check
 \evidence{hardware-locked, exploratory pilot HW-P2}.
 
-The separate HW-P3 pilot identified 195 of 196 pair-angle boxes across 49
-parallel pairs and observed heterogeneous, angle-dependent residual patterns
-\evidence{hardware-locked, exploratory pilot HW-P3}.  Per-box error levels
-were not converted into a chip-level multiplicity guarantee.  A
-result-informed matched-delay amendment at one angle found positive
-control-flip excess in 54 of 588 rows across 17 pairs.  It cannot reclassify
-the other angles or establish a mechanism.  These observations motivate model
-and design revisions but do not establish a chip-wide certificate.
+Nineteen pair-angle boxes were identified.  Every $\eps$ interval contained
+zero, with half-width 0.006--0.011 rad per gate.  The dominant coherent term on
+pair A was the local phase on q54, between $-0.032$ and $-0.041$ rad per gate.
+The q53 local phase varied from approximately zero at small angle to
+$-0.031\pm0.013$ at $\theta=1.348$.  Cross-account boxes acquired roughly
+15 min apart overlapped; for example, that q53 term was
+$-0.031\pm0.013$ and $-0.033\pm0.018$ rad per gate
+\evidence{hardware-locked, exploratory pilot HW-P2}.  Overlap is a narrow
+consistency observation, not a drift guarantee.
 
-\section{Conclusion}
-The current evidence supports a reproducible development framework and a
-narrow platform-feasibility statement.  It does not support a confirmatory
-decision certificate.  The three-outcome rule correctly preserves
-inconclusive outcomes when either the decision boundary or the model
-diagnostic is unresolved.
+The prespecified $Z$-conservation diagnostic triggered at the largest depths,
+especially with control state $|1\rangle$.  A result-informed delay reference
+showed agreement for q54 as the excited control at every depth, but for q53 the
+probe exceeded the delay by $0.045\pm0.032$ at $k=32$ and
+$0.079\pm0.032$ at $k=64$.  Hence M0 was inadequate for that role at large
+$k$.  Exchange-type error or leakage is a possible cause, not tested.
+
+Table~\ref{tab:hwp2cert} preserves both the raw conditional rule and OD11.
+The raw intervals for the two 2-qubit instances lie on the harmless side, but
+all three primary outputs are inconclusive because the diagnostic triggered.
+The $k\leq16$ column is a post-lock sensitivity analysis and does not replace
+the pilot result.
+
+\begin{table*}[t]
+\centering
+\caption{HW-P2 certificate outputs.  The OD11 column, not the raw conditional
+rule, is the exploratory pilot result.  All values are
+\evidence{hardware-locked, exploratory pilot HW-P2}; $k\leq16$ is post-lock.}
+\label{tab:hwp2cert}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Instance & margin & grid-bound $\gamma$ interval, $k\leq64$ & raw rule & OD11 / $k\leq16$ sensitivity\\
+\midrule
+path-2q & 0.210 & $[0.402,0.438]$ & harmless & model-inadequate / harmless $[0.351,0.487]$\\
+path-2q-sign & 0.075 & $[0.131,0.172]$ & harmless & model-inadequate / inconclusive $[0.075,0.229]$\\
+path-3q & 0.077 & $[-0.015,0.331]$ & inconclusive & model-inadequate / inconclusive\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Direct decision circuits used 20000 shots each.  Native and CZ-decomposed
+signed gaps were respectively 0.408 $[0.386,0.431]$ and 0.410
+$[0.388,0.433]$ for path-2q; 0.147 $[0.125,0.170]$ and 0.138
+$[0.116,0.161]$ for path-2q-sign on account A; 0.121 $[0.099,0.144]$ and
+0.120 $[0.098,0.143]$ for the replicated path-2q-sign circuit; and 0.134
+$[0.088,0.179]$ and 0.150 $[0.105,0.195]$ for path-3q
+\evidence{hardware-locked, exploratory pilot HW-P2}.  These operational gaps
+include incoherent noise and do not replace the residual-based certificate.
+
+\subsection{HW-P3: chip-wide parallel probe}
+
+HW-P3 ran 49 disjoint pairs, 98 qubits per circuit, at four angles.  The
+$0.6119$ and $\pi/16$ blocks ran from 06:38 to 06:41 UTC, and the 1.348 and
+$\pi/8$ blocks from 06:45 to 06:48 UTC.  Depths were 1--32 with 1000 shots per
+circuit; total recorded cost was 188 QPU s
+\evidence{hardware-locked, exploratory pilot HW-P3}.  Of 196 pair-angle boxes,
+195 were identified.  Median $|\eps|$ was 0.003--0.007 rad and median local
+phase magnitude was 0.010--0.020 rad per gate.  Figure~\ref{fig:map} shows the
+angle-local centers; it is a pair-angle map, not an interpolation over the chip
+surface.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/hw_p3_residual_map.pdf}
+\caption{Angle-local signed $ZZ$ residual centers for 49 disjoint HW-P3 pairs.
+One box was not identified.  Heterogeneity across both pair and angle is
+visible, but per-box intervals use $\alpha=0.05$ without a chip-level
+multiplicity guarantee. \evidence{hardware-locked, exploratory pilot HW-P3}.}
+\label{fig:map}
+\end{figure*}
+
+At $\pi/16$, $\pi/8$, 0.6119, and 1.348 rad, respectively 5, 4, 3, and 13 of
+49 $\eps$ boxes excluded zero.  Since each box used $\alpha=0.05$, these counts
+cannot be read as family-wise discoveries.  Three pairs showed pronounced
+sign changes: pair 151--152 had centers $+0.168,+0.103,-0.174$ rad at
+$\pi/16,\pi/8,1.348$; pair 27--28 had $+0.068,+0.035,-0.063$; and pair
+87--88 had $+0.062,+0.024,-0.064$ \evidence{hardware-locked, exploratory
+pilot HW-P3}.  A scale-and-offset miscalibration is a possible cause, not
+tested.  Figure~\ref{fig:signpairs}(a) displays the full stored intervals.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/hw_p3_sign_and_t1.pdf}
+\caption{(a) Three HW-P3 pairs whose angle-local $\eps$ centers cross zero;
+the lines guide the eye and do not assert a cross-angle model.  (b) Median
+probe-minus-delay control-flip excess over 49 pairs and both roles grows with
+repetition depth at every angle; the delay reference is matched in elapsed
+time but was acquired 18--28 min later, and shading is the interquartile
+range, not a confidence band.  \evidence{hardware-locked, exploratory pilot
+HW-P3}; panel (b) \evidence{result-informed amendment}.}
+\label{fig:signpairs}
+\end{figure*}
+
+For pair 53--54, all 12 isolated-versus-parallel parameter boxes overlapped.
+At $\theta=0.612$, for example, the q54 local phase was
+$-0.036\pm0.024$ in isolation and $-0.038\pm0.025$ in parallel.  No context
+effect was detectable on that pair at this precision; this is not evidence of
+context independence elsewhere.
+
+The raw certificate map contained no harmful pair.  For path-2q it gave 46
+harmless, 2 inconclusive, and 1 not evaluable outputs; for path-2q-sign it gave
+47 harmless and 2 inconclusive.  Under the prespecified absolute
+$Z$-conservation diagnostic, these became 17 harmless and 31
+model-inadequate for path-2q, and 18 harmless, 30 model-inadequate, and 1
+inconclusive for path-2q-sign.  Pair 151--152 remained raw-harmless for the
+sign-sensitive decision because its residual directions moved $\gamma$ away
+from the decision boundary; a large residual is not automatically a harmful
+decision residual.  Figure~\ref{fig:forest} shows every per-pair interval for
+that decision.  Apart from two pairs with very wide boxes, all intervals lie
+well above the margin; the verdict differences are driven by the model gate,
+not by interval width.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/hw_p3_certificate_forest.pdf}
+\caption{HW-P3 grid-bound $\gamma$ intervals for path-2q-sign on all 49
+pairs, colored by the prespecified OD11 verdict.  The solid line is the
+reversal boundary and the dashed line the margin.  Pair 117--125 is raw
+inconclusive and 44--45 is model-inadequate with a very wide interval.
+\evidence{hardware-locked, exploratory pilot HW-P3}.}
+\label{fig:forest}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{HW-P3 per-pair decision map.  The absolute OD11 column was
+prespecified and remains primary.  The delay-reference columns are post-hoc
+sensitivity analyses.  The path-2q not-evaluable pair is omitted from slash
+counts but retained in the source map.}
+\label{tab:hwp3cert}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Instance & raw map & OD11 absolute & any excess over delay & excess over allowed rate\\
+\midrule
+path-2q & 46 harmless / 2 inc. / 1 N.E. & 17 harmless / 31 M.I. & 8 / 40 & 30 / 17 (+1 inc.)\\
+path-2q-sign & 47 harmless / 2 inc. & 18 harmless / 30 M.I. (+1 inc.) & 10 / 39 & 34 / 14 (+1 inc.)\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Amendment-1 matched-delay sensitivity}
+
+After the original diagnostic result, block P3B3 acquired 52 delay-only
+circuits on all 49 pairs with 2200 shots, consuming 33 QPU s at 07:06 UTC.
+These circuits contain no $R_{ZZ}$: each waits $k$ times the single native
+$R_{ZZ}$ duration that the backend target reports for every angle and that was
+used to build every HW-P3 block.  The reference is therefore matched in elapsed
+time to the probe circuits at all four angles; the $\theta$ value stored in its
+metadata is a placeholder.  It is not matched in acquisition time: it followed
+the probe blocks by 18--28 min, which permits drift.
+
+The broad post-hoc screen found a positive lower bound for probe-minus-delay
+flip excess in 455 of 2352 pair-angle-depth-role cells across 43 of 49 pairs,
+versus approximately 59 expected from unadjusted 0.05 cellwise screening.  The
+median excess rose from 0.002 at $k=1$ through 0.004 at 4 and 0.012 at 16 to
+0.024 at 32 (Fig.~\ref{fig:signpairs}(b)); the median delay flip rate at
+$k=32$ was 0.052.  In 125 cells on
+23 pairs, the excess alone exceeded the diagnostic allowed rate 0.073
+\evidence{hardware-locked, exploratory pilot HW-P3; post-hoc analysis}.
+
+A stricter complementary analysis split family-wise $\alpha=0.05$ by
+Bonferroni over all 2352 rows (per-row $\alpha=2.1\times10^{-5}$) and required
+the excess lower bound to exceed 0.02.  It triggered in 167 rows across 33 of
+49 pairs, distributed over all four angles (42, 30, 46, and 49 rows at
+$\pi/16$, $\pi/8$, 0.6119, and 1.348) and increasing with depth from 14 rows
+at $k=1$ to 58 at $k=32$
+\evidence{hardware-locked, exploratory pilot HW-P3; result-informed amendment}.
+Restricted to $\theta=0.6119$, the per-row excesses coincide with an earlier
+analysis that matched only that metadata label (588 rows, 54 triggered under
+its weaker Bonferroni denominator; 46 under the present one).  Idle relaxation
+therefore does not account for the original triggers at any tested angle.
+Because the analysis and its 0.02 threshold were chosen after observing the
+data, it is a sensitivity analysis, and non-triggering is not evidence of
+absence.
+
+
+Two pairs approached control depolarization during one $\pi/8$ block, including
+65--66 with probe flip rate 0.50 versus delay 0.06 at $k=1$, and 36--41.
+A transient defect is a possible cause, not tested.  More generally, leakage,
+exchange-like terms, and parallel-operation crosstalk are possible causes, not
+tested.  The supported statement is only that gate-associated population
+transfer under this parallel context violates M0 on many pairs at the tested
+depths.
 
 \section{Discussion}
-Directly supported findings are limited to exact calculations, named
-simulations, and the exploratory HW-P2 records.  A possible cause of the HW-P2
-diagnostic trigger is excited-control relaxation at large repetition counts,
-but the pilot does not establish a mechanism.  Generalization is limited by
-the angle-local diagonal model, selected backend snapshot, one-edge power
-grid, conservative interval projection, and incomplete literature review.
-Multi-edge allocation, angle-dependent alternatives, drift, diagnostic cost,
-and an independent mathematical audit remain open.  G4 locking and
-confirmatory hardware are prohibited until the preceding gates pass.
+\label{sec:discussion}
 
-\bibliographystyle{abbrv}
+\subsection{What the certificate says}
+
+Conditional on simultaneous residual-set coverage and M0 adequacy, the
+certificate controls the two directional errors in Theorem~\ref{thm:rule}.
+It does not estimate a universal gate quality, guarantee every application, or
+control the probability of an inconclusive result.  The tolerance is specific
+to the graph, the two candidates, their angles, and the margin.  This is why a
+large signed residual can be harmless for one decision while a smaller
+oppositely directed residual can be harmful for another.
+
+Model inadequacy is not a failed nuisance check to be discarded.  It changes
+the estimand: once population transfer or contextual behavior contributes to
+the probe, a diagonal coherent box no longer describes the full operation.
+OD11 correctly prevents a conditional raw-harmless interval from becoming an
+unqualified hardware statement.  The exploratory headline is therefore not
+that most pairs were harmless, but that many raw harmless verdicts could not
+survive the model gate.
+
+\subsection{Multiplicity, drift, and transfer}
+
+HW-P3 used per-pair, per-angle error allocations.  With 49 pairs at each
+angle, a chip-level statement needs an explicit family rule, such as Holm
+control or a hierarchical target, and its additional cost must enter the power
+analysis.  Similarly, the family-wise matched-delay analysis is valid only for
+its post-hoc threshold and a reference that was not interleaved in time.  Reporting all three diagnostic
+columns exposes this sensitivity instead of selecting the most favorable one.
+
+The delay references followed the probes by up to 28 min.  Hardware drift can
+therefore alter both phase and population-transfer comparisons
+\cite{PROCTOR2020DRIFT,HOWARD2021,DASGUPTA2024}.  A confirmatory design should
+interleave reference and probe blocks, bind each certificate to a timestamped
+calibration window, and prespecify a recertification rule.  Sequentially valid
+methods may eventually support repeated monitoring\cite{HOWARD2021,
+WAUDBYSMITH2024,RAMDAS2023}, but they are not implemented here.
+
+\subsection{Limitations}
+
+The hardware evidence comes from one backend and one morning, and both pilots
+are exploratory.  The decision family is $p=1$ and at most four qubits; the
+prospective grid covers one edge.  M0 is angle-local and diagonal, while the
+data show non-diagonal behavior at large depth.  The Hoeffding construction is
+conservative, the grid projection can become expensive in multiple dimensions,
+and the information lower bound has not been matched to the implemented upper
+bound.  HW-P3 does not provide chip-level multiplicity control.  Direct
+decision circuits include all noise and therefore answer a different question
+from coherent-residual projection.  The literature review, theory audit,
+diagnostic gate, and prospective-power gate remain open.
+
+\subsection{Next steps}
+
+HW-P4 should compose the stored residual boxes through deeper QAOA layers and
+compare projected versus directly measured decisions as depth grows.  A deep
+$k$ study should interleave the elapsed-time-matched control-$|1\rangle$
+reference with the probe blocks, use a shorter cadence, and distinguish leakage or exchange-like
+behavior with an approved non-pulse diagnostic.  Multi-edge simulation should
+include heterogeneous angle-local residuals, diagnostic costs, and chip-level
+multiplicity.  Only after G1, G2, G2.5, and G3 are independently audited may a
+G4 protocol be frozen and externally timestamped.  No confirmatory hardware
+run is authorized by the present evidence.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A decision-relevant gate certificate must retain information that average and
+twirled metrics discard.  For the native fractional $R_{ZZ}$ setting studied
+here, that information includes the sign and angle dependence of coherent
+$ZZ$ and local-$Z$ residuals, together with evidence that the diagonal model is
+adequate.  The three-outcome rule converts a uniformly covering decision-gap
+interval into bounded directional error while preserving uncertainty as an
+inconclusive outcome.  Exact witnesses establish that equal spectral metrics
+can accompany opposite QAOA decisions.  Seeded simulations quantify the cost
+of the conservative construction.  Exploratory hardware pilots found no
+harmful pair, but widespread gate-associated control flips caused most
+chip-wide raw harmless outputs to become model-inadequate under the
+prespecified policy.  That negative result defines the required next design:
+model-qualified, time-interleaved, multiplicity-aware, and prospectively powered.
+
+\FloatBarrier
+\section*{Evidence provenance}
+\label{sec:provenance}
+
+Table~\ref{tab:provenance} maps every numerical family in the manuscript to an
+authoritative repository artifact.  Display rounding does not replace the
+full-precision JSON.  The evidence labels describe source type, not gate
+passage.
+
+\begin{table*}[t]
+\centering
+\caption{Numerical provenance and evidence boundaries.}
+\label{tab:provenance}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+Manuscript quantity & Authoritative repository file(s) & Evidence label and boundary\\
+\midrule
+Instance angles, ideal gaps, margins & \code{analysis/tolerance/instances\_development.json}; \code{instances\_sign\_sensitive.json} & \evidence{exact, development}; unlocked family\\
+Spectral invariance witnesses and $F_{\rm avg}$ & \code{analysis/tolerance/average\_metric\_development.json}; \code{theory/average\_metric\_insufficiency.md} & \evidence{exact, development}; named instances only\\
+Diagnostic calibration rates and Wilson intervals & \code{analysis/diagnostics/development\_calibration.json} and \code{development\_calibration.md} & \evidence{sim, development}; named generators, 2000 trials/cell\\
+G3 verdict rates, coverage, budgets & \code{analysis/simulation/g3\_development\_grid.json}; \code{analysis/power/g3\_development\_report.md} & \evidence{sim, development}; 1000 trials/cell; G3 unevaluated\\
+HW-P2 platform, residuals, diagnostics, timing & \code{results/hw\_p2/HW-P2\_report.md}; \code{analysis\_raw.json}; raw blocks & \evidence{hardware-locked, exploratory pilot HW-P2}; single chain and time window\\
+HW-P2 certificate intervals & \code{results/hw\_p2/certificates\_raw.json} & same label; OD11 governs reported verdict\\
+HW-P2 direct decision gaps & \code{results/hw\_p2/HW-P2\_report.md}; A5 and B3 raw blocks & same label; operational check, not certificate\\
+HW-P3 box counts and residual summaries & \code{results/hw\_p3/HW-P3\_report.md}; raw P3A/P3B blocks; figure script & \evidence{hardware-locked, exploratory pilot HW-P3}; per-box alpha only\\
+HW-P3 decision map & \code{results/hw\_p3/certificate\_map.json} & same label; absolute OD11 is primary\\
+Broad delay-reference sensitivity & \code{results/hw\_p3/t1\_excess.json}; report Sec. 5 & \evidence{hardware-locked, exploratory pilot HW-P3; post-hoc analysis}; unadjusted cellwise screen\\
+Family-wise delay-reference sensitivity & \code{results/hw\_p3/t1\_excess\_familywise\_all\_angles.json}; \code{t1\_excess\_analysis.json}; report Secs. 6--7 & \evidence{hardware-locked, exploratory pilot HW-P3; result-informed amendment}; Bonferroni over 2352 rows; elapsed-time matched, not time-interleaved\\
+C7 witness figure & \code{paper/figures/generate\_figures.py} (exact recomputation from \code{src/decision.py}) & \evidence{exact, development}\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\bibliographystyle{abbrvnat}
 \bibliography{../docs/literature/references}
 
 \appendix
-\section{Evidence provenance}
-The authoritative claim-to-file mapping is maintained in
-\texttt{docs/claim\_ledger.md}.  Generated simulation outputs record seeds and
-inputs in JSON.  The manuscript is a development artifact and is not a
-preregistration.
+\section{Proof details}
+\label{app:proofs}
+
+\subsection{Completeness and branch identifiability}
+
+Modulo the identity, diagonal two-qubit Hermitian generators have dimension
+three.  The commuting traceless matrices $ZI$, $IZ$, and $ZZ$ are linearly
+independent, so they form a basis.  For a fixed control eigenvalue $z_c$, the
+target phase contains $z_c\eps+a$ (or $z_c\eps+b$ after role swap).
+Consequently, half the branch difference is $\eps$ and half the sum is the
+local target phase plus delay.  A matched delay removes the latter nuisance.
+These statements assume stable phase slopes over $k$ and no off-diagonal
+dynamics; OD11 tests parts of those assumptions \evidence{theory, draft}.
+
+For circular observations $I_k$ of $kx\bmod2\pi$ and prior interval $J$, define
+\begin{equation}
+ J_k=J\cap\bigcup_{n\in\mathbb Z}(I_k+2\pi n)/k.
+\end{equation}
+If exactly one branch intersects, replace $J$ by that intersection.  If none
+intersects, the observations are inconsistent; if more than one intersects,
+the result is ambiguous.  Conditional on simultaneous coverage of every
+$I_k$ and inclusion of the true slope in the prior, every unique refinement
+contains the true slope by induction.
+
+\subsection{Lipschitz projection}
+
+Let $U(x)=V\exp(-ixP/2)W$ and $f(x)=\langle\psi|U(x)^\dagger C
+U(x)|\psi\rangle$.  Differentiation gives a commutator form and
+\begin{equation}
+ |f'(x)|\leq\frac12\|[P,U^\dagger C U]\|\leq\|P\|\|C\|\leq |E|.
+\end{equation}
+Summing coordinate changes along a rectilinear path gives the one-candidate
+$L_1$ bound; applying it to two candidates gives Eq.~\eqref{eq:lipschitz}.
+For a tensor grid with coordinate step $h_j$, every box point is within
+$\sum_jh_j/2$ in $L_1$ of a grid point.  Adding
+$|E|\sum_jh_j/2$ below and above the evaluated range therefore encloses the
+continuous candidate range.
+
+\subsection{Spectral orbit}
+
+For sign generators $s_1,s_2$, substitute $(s_1z_1,s_2z_2)$ into
+$\phi_e(z_1,z_2)$.  The result equals
+$\phi_{(s_1s_2\eps,s_1a,s_2b)}(z_1,z_2)$, so the four eigenvalues are merely
+permuted.  Global negation sends $E$ to $E^\dagger$ and conjugates the
+eigenvalues.  The exact witness calculations then evaluate Eq.~\eqref{eq:gamma}
+on orbit-related residuals.  This establishes existence on the named
+instances, not a universal reversal for every graph or candidate pair.
+
+\subsection{Two-point lower bound}
+
+Apply the Bretagnolle--Huber inequality to $A$ under $P_u^N$ and $A^c$ under
+$P_h^N$.  Product independence gives
+$D_{\rm KL}(P_h^N\|P_u^N)=N D_{\rm KL}(P_h\|P_u)$.  Substitution of the two
+error requirements and rearrangement yields Eq.~\eqref{eq:lower}.  Combining
+harmful and inconclusive into $A^c$ makes the bound applicable to every
+three-outcome rule.  Adaptive stopping, drift, and dependent records require a
+different argument.
+
+\section{Probe circuit definitions}
+\label{app:circuits}
+
+Each semantic probe uses a target-equator preparation, optional control $X$,
+$k$ repeated native $R_{ZZ}(\theta)$ gates or equal-duration delays, a virtual
+analysis-$Z$ phase in $\{0,\pi/2,\pi,3\pi/2\}$, and computational-basis
+measurement.  Role 1 and role 2 exchange physical target and control.  Anchor
+and $k=0$ circuits establish contrast and readout references.  The ISA checker
+requires exactly $k$ $R_{ZZ}$ instructions for probe/anchor circuits, the
+requested angle on the requested physical pair, and only
+\{\code{rz},\code{sx},\code{x},\code{rzz}, barrier, measurement, delay\}.
+No pulse-level control is used.
+
+\section{Pilot design and deviations}
+\label{app:deviations}
+
+HW-P2 prioritized calibration, the 2-qubit decision angles, direct decision
+circuits, the 3-qubit angles, and then the broader grid under a QPU-time cap.
+The A3 grid was deferred when the 420 s cap was reached and later run
+separately.  The control-$|1\rangle$ A7/B5 references were added after the
+initial $Z$-conservation triggers; they are explicitly result-informed.  HW-P3
+reduced the ladder to $k\leq32$ and ran disjoint pairs in parallel.  Its P3B3
+reference was also added after observing the original results.  These
+deviations are retained rather than rewritten as prospective choices.
+
+\section{Per-pair output boundary}
+\label{app:pairboundary}
+
+The machine-readable per-pair values remain in
+\code{results/hw\_p3/certificate\_map.json}.  The main text reports aggregate
+counts and the three pronounced sign-changing pairs because a 98-row typeset
+table would obscure the evidence boundary.  The JSON preserves, for each pair
+and each decision instance, the raw verdict, $\gamma$ interval, point estimate,
+margin, prespecified absolute OD11 result, and both post-hoc delay-reference
+sensitivity columns.  One path-2q output is not evaluable because a required
+residual box was not identified; it is never converted to inconclusive or
+harmless.
 
 \end{document}
