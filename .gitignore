@@ -10,3 +10,14 @@ dist/
 # job IDs and other uncleared hardware identifiers
 hardware/private/
 .venv-hw/
+
+# LaTeX build products and scratch
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/main.pdf
+work/
