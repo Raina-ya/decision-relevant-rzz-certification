@@ -125,3 +125,20 @@ probe-minus-delay exceeds 0.02.
 The prespecified absolute-threshold column in Section 3 remains primary. Both
 post-hoc versions are retained to expose the sensitivity to reference matching,
 threshold choice, and multiplicity rather than selecting a favorable result.
+
+## 7. Family-wise analysis over all four angles
+
+Correction to section 6: the P3B3 delay circuits contain no RZZ and wait k
+times the single angle-independent RZZ duration used to build every HW-P3
+block, so they are matched in elapsed time to the probes at every angle; the
+theta in their metadata is a placeholder. They are not matched in acquisition
+time (18-28 min later).
+
+`analysis/hardware/t1_familywise_all_angles.py` applies the section 6 rule
+(Bonferroni over all rows, family-wise alpha 0.05, lower bound > 0.02) to all
+2352 rows: 167 trigger, on 33/49 pairs, at every angle (pi/16: 42, pi/8: 30,
+0.6119: 46, 1.348: 49) and increasingly with k (k = 1: 14 ... k = 32: 58).
+At theta = 0.6119 the per-row excesses equal those of section 6; 46 rather
+than 54 trigger because the Bonferroni denominator is 2352 instead of 588.
+Output: `t1_excess_familywise_all_angles.json`.
+[hardware-locked, exploratory pilot HW-P3; result-informed amendment]
