@@ -373,6 +373,21 @@ which halves the remainder \evidence{theory, draft}.  We keep $|E|$ for the
 prespecified HW-P2 and HW-P3 results and report the spread constant as a
 secondary bound.
 
+\subsection{Hardware-calibrated shot requirements}
+
+Measured residual boxes give a direct design rule.  Keeping the measured
+centers and scaling the radii by $\sqrt{n_0/n}$, the leading-order Hoeffding
+dependence at fixed union-bound size, projects the certified interval for a
+shot multiplier $n/n_0$.  For path-3q with the HW-P2 boxes and the spread
+constant, the interval is harmless from half the HW-P2 shots onward.  For a
+depth-4 layer-repeated decision on pair 151--152, whose residuals at the two
+candidate angles have opposite signs, the M0 interval excludes zero from above
+(a harmful certificate) once the boxes have at least three times the HW-P3
+shots; under M1 the flip widening is a bias floor that keeps the interval
+inconclusive even at ten times the shots \evidence{hardware-locked inputs;
+projection, development}.  The projection treats centers as fixed, so it is a
+design aid rather than a power probability.
+
 \subsection{Depth scaling}
 
 Repeating the same cost and mixer layer $p$ times defines a depth-$p$
@@ -471,7 +486,22 @@ coherent part, and Theorem~\ref{thm:rule} holds with the enlarged union bound.
 \end{theorem}
 
 The per-gate widening is about $2F_k/k$, first order in the per-gate flip
-probability.  A numerical check over 2000 random flip histories never exceeded
+probability.
+
+Assumption A2 can be probed without pulse access.  Read a qubit prepared in
+$|1\rangle$ after the $k$-gate sequence once directly and once after a final
+$X$.  If the qubit is in $|1\rangle$, $|0\rangle$ or a leaked level
+$|2\rangle$ with probabilities $1-d-L$, $d$, $L$, readout assigns ``1'' with
+probabilities $1-e_1$, $e_0$, $r$, and the final $X$ leaves $|2\rangle$
+unchanged, then
+\begin{equation}
+ P_1+P_1^X-\big[(1-e_1)+e_0\big]=L\,(2r-1+e_1-e_0),
+\end{equation}
+in which the decay probability $d$ cancels exactly.  Whenever $r>1/2$, an excess
+of the left side over zero witnesses leakage, and the native-$R_{ZZ}$ minus
+delay difference isolates gate-associated leakage; the calibration term cancels
+in that difference \evidence{theory, draft}.  A null result is not proof of A2,
+because $r$ near $1/2$ blinds the witness.  A numerical check over 2000 random flip histories never exceeded
 the bound \evidence{sim, development}.  Section~\ref{sec:hardware} applies the
 widening to both pilots.
 
@@ -907,7 +937,14 @@ reverses there while the CZ decomposition does not; certified intervals from
 the HW-P3 boxes are inconclusive for $p\geq2$, illustrating the depth scaling
 above.  The same session re-measures the residuals with the delay reference
 interleaved in each job and adds a population-transfer diagnostic that
-separates exchange-like transfer from relaxation.  A deep
+separates exchange-like transfer from relaxation and evaluates the leakage
+witness above.  The plan spends 3.5 times the HW-P3 shots on the two decision
+angles, enough by the projection above for a conditional M0 harmful
+certificate on pair 151--152; that secondary hypothesis is reported only as a
+raw M0 result, because OD11 v1 overrides any verdict on a pair whose
+diagnostic triggers.  A first submission attempt stopped at the pre-submission
+ISA check, which had not allowed the native fractional $R_X$ mixer, and used
+no QPU time; the plan was revised before any data existed.  A deep
 $k$ study should interleave the elapsed-time-matched control-$|1\rangle$
 reference with the probe blocks, use a shorter cadence, and distinguish leakage or exchange-like
 behavior with an approved non-pulse diagnostic.  Multi-edge simulation should
@@ -967,6 +1004,7 @@ Broad delay-reference sensitivity & \code{results/hw\_p3/t1\_excess.json}; repor
 Family-wise delay-reference sensitivity & \code{results/hw\_p3/t1\_excess\_familywise\_all\_angles.json}; \code{t1\_excess\_analysis.json}; report Secs. 6--7 & \evidence{hardware-locked, exploratory pilot HW-P3; result-informed amendment}; Bonferroni over 2352 rows; elapsed-time matched, not time-interleaved\\
 M1 widening, HW-P3 M1 and chip-wide columns & \code{analysis/hardware/m1\_certificates\_hw\_p3.py}; \code{results/hw\_p3/m1\_certificates.json}; \code{theory/control\_flip\_robustness.md} & \evidence{hardware-locked, exploratory pilot HW-P3; post-hoc analysis}; conditional on A1, A2\\
 HW-P2 spread-constant bounds & \code{results/hw\_p2/secondary\_bounds.json} & \evidence{hardware-locked, exploratory pilot HW-P2; post-hoc analysis}\\
+Shot-requirement projections & \code{analysis/power/hardware\_calibrated\_power.json} & \evidence{hardware-locked inputs; projection, development}\\
 HW-P4 predictions & \code{results/hw\_p4/predictions\_from\_hw\_p3.json}; \code{docs/protocol/HW-P4\_protocol.md} & \evidence{exact computation on HW-P3 inputs}; committed before any HW-P4 run\\
 C7 witness figure & \code{paper/figures/generate\_figures.py} (exact recomputation from \code{src/decision.py}) & \evidence{exact, development}\\
 \bottomrule
