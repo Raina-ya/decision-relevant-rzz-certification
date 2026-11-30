@@ -65,3 +65,16 @@ Because the second pass added a classification-relevant adjacent study, it is
 not a no-change pass and the stopping-rule counter resets. G1 needs another
 backward/forward pass with no classification-changing addition. The separate
 30-core-entry reading-depth target remains met.
+
+## Third pass (2026-11-30, S034)
+
+Fresh feature and citing-work searches for RUDINGER2025, CHAI2026 and
+DENG2026, plus topic searches on native fractional RZZ characterization and
+decision-level gate certification. arXiv:2611.20613 is YOUSUF2026 (already
+read). Added: NAGAO2026, LEVIATAN2026, RYU2026 (downstream users of native
+RZZ), KAUFMANN2025 (layer-level coherent-error characterization robust to
+Pauli noise) and MIKLIN2024QSQ (SPAM-free gate certification). None supplies
+a decision-induced, finite-sample certificate for native RZZ residuals, so no
+C1-C7 classification changes. This is the required no-change pass: the
+review stopping rule is met. Index coverage remains incomplete, so this is a
+stopping decision, not evidence of absence.
