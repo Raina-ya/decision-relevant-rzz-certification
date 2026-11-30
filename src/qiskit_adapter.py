@@ -31,7 +31,7 @@ def _qiskit():
 RZZ_BOUNDS = (0.0, pi / 2)
 
 
-def fractional_target(base_target, error_source: str = "cz"):
+def fractional_target(base_target, error_source: str = "cz", with_rx: bool = False):
     """Copy a target and add a bounded parametric RZZ on every `error_source` edge.
 
     Used only for fake-backend dry runs. Durations and errors are copied from
@@ -49,6 +49,13 @@ def fractional_target(base_target, error_source: str = "cz"):
             error=None if props is None else props.error,
         )
     target.add_instruction(RZZGate(Parameter("theta")), properties, angle_bounds=[RZZ_BOUNDS])
+    if with_rx and "rx" not in target.operation_names:
+        # Real backends with use_fractional_gates=True also expose a native RX(theta).
+        from qiskit.circuit.library import RXGate
+        rx_props = {qargs: InstructionProperties(duration=None if p is None else p.duration,
+                                                 error=None if p is None else p.error)
+                    for qargs, p in base_target["sx"].items()}
+        target.add_instruction(RXGate(Parameter("phi")), rx_props)
     return target
 
 

@@ -206,7 +206,7 @@
       "kind": "decision",
       "circuits": 24,
       "shots": 20000,
-      "max_isa_depth": 104,
+      "max_isa_depth": 84,
       "estimated_qpu_s": 134.4
     },
     {

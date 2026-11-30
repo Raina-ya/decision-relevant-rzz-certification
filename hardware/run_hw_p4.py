@@ -81,7 +81,7 @@ def count_rzz(isa, pairs) -> dict:
             if qs not in per_pair:
                 raise RuntimeError(f"rzz on unexpected pair {qs}")
             per_pair[qs] += 1
-        elif inst.operation.name not in {"rz", "sx", "x", "rzz", "cz", "barrier", "measure", "delay"}:
+        elif inst.operation.name not in {"rz", "sx", "x", "rx", "rzz", "cz", "barrier", "measure", "delay"}:
             raise RuntimeError(f"unexpected ISA operation {inst.operation.name}")
     return per_pair
 
@@ -127,7 +127,7 @@ def build(block, target, pairs):
 def dry_run(label: str) -> Path:
     from qiskit_ibm_runtime.fake_provider import FakeMarrakesh
 
-    target = fractional_target(FakeMarrakesh().target)
+    target = fractional_target(FakeMarrakesh().target, with_rx=True)  # mirrors use_fractional_gates=True
     pairs = load_pairs()
     out = REPO / "hardware" / "dry_run" / f"P4{label}"
     out.mkdir(parents=True, exist_ok=True)
