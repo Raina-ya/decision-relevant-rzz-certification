@@ -3,10 +3,16 @@
   "issued_by": "Zhen-Jun Liu",
   "scope": "HW-P4 exploratory depth-resolved decision pilot (docs/protocol/HW-P4_protocol.md)",
   "authorization": "Owner chat of 2026-11-30 11:09 +08:00: full delegation of all decisions except push, including preparing hardware runs on the remaining IBM Quantum quota; standing delegation of 2026-11-27 to run hardware on two accounts. The owner executes the runner personally.",
-  "commit": "b1a258fddc38e35893821d9e818265f4b389e097",
+  "commit": "30c9bc299ee3e3699e53304544354b1306fbed4a",
   "script": "hardware/run_hw_p4.py",
   "script_sha256": "aa862790ca1630f622e1d66f682bc2e255295815c71c608b3806fbc47046d0a0",
-  "backends": ["ibm_marrakesh"],
-  "accounts": ["A", "B"],
-  "recorded_by": "Claude (agent), 2026-11-30"
+  "backends": [
+    "ibm_marrakesh"
+  ],
+  "accounts": [
+    "A",
+    "B"
+  ],
+  "recorded_by": "Claude (agent), 2026-11-30",
+  "reissued": "2026-11-30: re-pointed after analysis/theory/literature commits; runner unchanged (same SHA-256)."
 }
