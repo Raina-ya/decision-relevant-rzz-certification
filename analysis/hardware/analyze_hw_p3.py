@@ -25,10 +25,10 @@ def split_by_pair(block: dict) -> dict[tuple, list[dict]]:
     return out
 
 
-def analyze_block(block: dict) -> list[dict]:
+def analyze_block(block: dict, alpha: float = 0.05, flip_widening: bool = False) -> list[dict]:
     entries = []
     for pair, records in split_by_pair(block).items():
-        for entry in analyze_probe_records(records):
+        for entry in analyze_probe_records(records, alpha, flip_widening):
             entry["block"] = block["block"]
             entries.append(entry)
     return entries

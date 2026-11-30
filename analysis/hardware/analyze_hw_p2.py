@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 import json
-from math import pi, sqrt, log
+from math import asin, pi, sqrt, log
 from pathlib import Path
 
 from analysis.tolerance.instances import GeneratedDecision
@@ -96,7 +96,15 @@ def readout_flip_rates(records: list[dict]) -> dict[int, tuple[float, int]]:
     return worst
 
 
-def analyze_probe_records(records: list[dict], alpha: float = ALPHA) -> list[dict]:
+def analyze_probe_records(records: list[dict], alpha: float = ALPHA, flip_widening: bool = False) -> list[dict]:
+    """Per (pair, angle) M0 residual boxes.
+
+    With ``flip_widening`` (model M1, theory/control_flip_robustness.md) every
+    control-branch phase set at depth k is widened by arcsin(2 F_k^U), where
+    F_k^U is a one-sided Hoeffding upper limit of the control flip rate at the
+    same level as the phase set; valid if control changes are irreversible and
+    visible in readout.
+    """
     probes = [r for r in records if r["meta"]["type"] == "probe"]
     readout = readout_flip_rates(records)
     by_pair: dict[tuple, list[dict]] = defaultdict(list)
@@ -149,7 +157,12 @@ def analyze_probe_records(records: list[dict], alpha: float = ALPHA) -> list[dic
                             continue
                         estimate = four_phase_confidence(tuple(cells), alpha_each)
                         center = _wrap(estimate.confidence_interval.center - reference.center)
-                        radius = min(pi, estimate.confidence_interval.radius + reference.radius)
+                        radius = estimate.confidence_interval.radius + reference.radius
+                        if flip_widening and kind == "probe":
+                            wrong, tot = flips[(theta, k, control, role)]
+                            upper = min(1.0, wrong / tot + sqrt(log(1 / alpha_each) / (2 * tot)))
+                            radius += asin(2 * upper) if 2 * upper < 1 else pi
+                        radius = min(pi, radius)
                         observations.append((k, CircularInterval(center, radius, 1 - alpha)))
                         centers.append((k, center))
                     result = unwrap_phase_intervals(tuple(observations), LinearInterval(-pi, pi))
@@ -158,6 +171,7 @@ def analyze_probe_records(records: list[dict], alpha: float = ALPHA) -> list[dic
                     # point estimate: slope implied at the largest unwrapped k
                     point[(role, label)] = 0.5 * (result.interval.lower + result.interval.upper)
             entry = {"pair": list(pair), "theta": theta, "alpha": alpha, "intervals_in_union_bound": interval_count,
+                     "model": "M1" if flip_widening else "M0",
                      "unwrap_status": {f"r{r}-{l}": s for (r, l), s in statuses.items()}}
             identified = all(s == UnwrapStatus.IDENTIFIED.value for s in statuses.values())
             if identified:
