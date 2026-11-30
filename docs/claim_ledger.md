@@ -30,3 +30,9 @@ below the evidence level recorded here. Gate passage requires a separate audit.
 - Do not call the development instances, thresholds or budgets prespecified
   beyond their named development/pilot scope.
 - Do not claim G1, G2, G2.5 or G3 passed without a separate gate record.
+| C-M1 | Under model M1 (control changes irreversible and visible in readout), widening each control-branch phase set by arcsin(2 F_k^U) keeps the certificate's directional error control | `[theory, draft]` | `theory/control_flip_robustness.md`; `tests/test_m1_robustness.py` | leakage (non-visible) and coherent exchange (reversible) violate M1; independent audit open |
+| C-HWP3-M1 | HW-P3 certificates under M1: path-2q 45 harmless / 3 inconclusive / 1 not evaluable; path-2q-sign 44 / 4 / 1 (M0 + OD11 v1: 17 and 18 harmless) | `[hardware-locked, exploratory pilot HW-P3; post-hoc analysis]` | `results/hw_p3/m1_certificates.json` | conditional on M1; post hoc; one backend and session |
+| C-HWP3-MULT | Chip-wide Bonferroni over 49 pairs (alpha 0.05/49) reduces M1 harmless counts only to 43 and 43 | `[hardware-locked, exploratory pilot HW-P3; post-hoc analysis]` | `results/hw_p3/m1_certificates.json` | Bonferroni is conservative; diagnostics kept at per-pair level per OD11 v2 |
+| C-HWP3-SLOPE | Probe-minus-delay control-flip excess grows with a median log-log slope of 0.6 (IQR 0.28-0.85) over k = 4..32, closer to incoherent transfer than to coherent exchange (slope 2) | `[hardware-locked, exploratory pilot HW-P3; post-hoc analysis]` | `results/hw_p3/t1_excess_familywise_all_angles.json`; `theory/control_flip_robustness.md` | consistency only; mechanism not tested |
+| C-DEPTH | For layer-repeated decisions the certified projection's Lipschitz remainder grows linearly with depth, so the residual precision needed for a fixed margin grows linearly with depth | `[theory, draft]` | `src/deep_decision.py`; `tests/test_hw_p4.py` | first-order bound; not a matching lower bound |
+

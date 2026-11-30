@@ -51,24 +51,25 @@ See `docs/literature/gap_map.md` for the feature matrix and sources.
 - G0 platform support: exploratory evidence obtained on `ibm_marrakesh` in
   HW-P2 (fractional RZZ exposure, ISA acceptance and timing). Formal gate
   closure has not been independently audited or recorded.
-- G1 literature novelty: open; 143 library sources, 35 papers read at
-  relevant-section level or deeper, plus three IBM documentation pages. The
-  reading-depth target is met with 30 core entries at relevant-section or
-  stronger evidence level;
-  bibliographic integrity tests do not by themselves verify scientific claims.
-  The first forward-citation pass on RUDINGER2025, CHAI2026 and DENG2026 did
-  not change the classification. The second pass added YOUSUF2026 and narrowed
-  generic C2/C5 language, so the stopping-rule counter reset. Another
-  no-change citation pass is required before G1 can pass.
+- G1 literature novelty: stopping rule met on 2026-11-30 (third citation pass,
+  S034, no classification change); 148 library sources, 35 papers read at
+  relevant-section level or deeper. Passing G1 still needs the owner's
+  sign-off on `docs/literature/novelty_memo.md`; absence from indexes is not
+  evidence of novelty.
 - G2 theory: L0-L2 identifiability, T1 directional error control, T2
   two-point sample lower bound and C7.1-C7.4 are drafts with exact checks where
   computational. Independent mathematical audit remains open.
 - G2.5 model diagnostics: logic, finite-sample contrast intervals and a seeded
-  development calibration exist; final thresholds/budgets and WP10 audit are
-  open, so the gate is not evaluated.
+  development calibration exist. OD11 v2 (2026-11-30) fixes three verdict
+  columns (raw, M0 + diagnostics, M1 widened), keeps diagnostics at a fixed
+  per-pair level, and ties the confirmatory primary column to the HW-P4
+  transfer diagnostic. Final thresholds/budgets and WP10 audit are open, so
+  the gate is not evaluated.
 - G3 prospective power: analytic bounds and a seeded one-edge two-angle grid
-  exist; multi-edge and diagnostic-inclusive power remain open, so the gate is
-  not evaluated.
+  exist. Hardware-calibrated chip-level evidence (HW-P3): Bonferroni over 49
+  pairs costs M1 one or two harmless pairs per instance. Depth scaling: the
+  needed residual precision grows linearly with QAOA depth (C-DEPTH).
+  Multi-edge simulation remains open, so the gate is not evaluated.
 - G4 lock and external timestamp: prohibited until prior gates pass.
 - G5-G6 confirmatory hardware and replication: prohibited until a valid G4
   approval. Exploratory HW-P2/HW-P3 pilot approvals do not satisfy G4.
