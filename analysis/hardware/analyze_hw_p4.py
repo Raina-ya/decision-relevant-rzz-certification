@@ -94,11 +94,83 @@ def interleaved_excess(block: dict, threshold: float = 0.02) -> list[dict]:
     return rows
 
 
+def _p_one(counts: dict, qubit: int) -> tuple[float, int]:
+    """Probability that logical qubit `qubit` reads 1 (rightmost character is qubit 0)."""
+    total = sum(counts.values())
+    return sum(v for key, v in counts.items() if key[-1 - qubit] == "1") / total, total
+
+
+def leakage_witness(block: dict) -> list[dict]:
+    """Per pair, qubit, k and kind: S - S0 from theory/leakage_witness.md (Lemma LW.1).
+
+    S = P1 + P1X for a qubit prepared in |1>; S0 = P(1 | prep 1) + P(1 | prep 0)
+    from the readout-calibration circuits. Hoeffding radii at ALPHA per term
+    (no multiplicity correction; screening quantity). `gate_minus_delay`
+    compares native RZZ with the equal-duration delay.
+    """
+    def rad(n):
+        return sqrt(log(2 / ALPHA) / (2 * n))
+
+    rows = []
+    for index, pair in enumerate(block["pairs"]):
+        cal = defaultdict(list)
+        cells = {}
+        for r in block["records"]:
+            m = r["meta"]
+            counts = r["pair_counts"][index]
+            if m.get("type") == "readout":
+                for q in (0, 1):
+                    cal[(q, (m["prepared"] >> q) & 1)].append(_p_one(counts, q))
+            elif m.get("type") == "transfer":
+                for q in (0, 1):
+                    if m["prepared"][1 - q] == "1":
+                        cells[(q, m["prepared"], m["k"], m["kind"], m["theta"], bool(m.get("final_x")))] = _p_one(counts, q)
+        for q in (0, 1):
+            one, zero = cal[(q, 1)], cal[(q, 0)]
+            p1 = sum(v for v, _ in one) / len(one)
+            p0 = sum(v for v, _ in zero) / len(zero)
+            s0, r0 = p1 + p0, rad(sum(n for _, n in one)) + rad(sum(n for _, n in zero))
+            for (qq, prep, k, kind, theta, fx), (pa, na) in sorted(cells.items(), key=str):
+                if qq != q or fx:
+                    continue
+                other = cells.get((q, prep, k, kind, theta, True))
+                if other is None:
+                    continue
+                pb, nb = other
+                excess = pa + pb - s0
+                radius = rad(na) + rad(nb) + r0
+                rows.append({"pair": pair, "qubit": q, "prepared": prep, "k": k, "kind": kind, "theta": theta,
+                             "S_minus_S0": excess, "radius": radius, "radius_without_calibration": rad(na) + rad(nb),
+                             "witness": excess - radius > 0})
+    by = {(tuple(r["pair"]), r["qubit"], r["prepared"], r["k"], r["theta"]): r for r in rows if r["kind"] == "rzz"}
+    delay = {(tuple(r["pair"]), r["qubit"], r["prepared"], r["k"]): r for r in rows if r["kind"] == "delay"}
+    for key, r in by.items():
+        d = delay.get(key[:4])
+        if d:
+            r["gate_minus_delay"] = r["S_minus_S0"] - d["S_minus_S0"]
+            # S0 cancels in the difference, so only the four transfer probabilities contribute.
+            r["gate_minus_delay_radius"] = r["radius_without_calibration"] + d["radius_without_calibration"]
+            r["gate_leakage_witness"] = r["gate_minus_delay"] - r["gate_minus_delay_radius"] > 0
+    return rows
+
+
+def pooled_leakage_witness(block: dict) -> list[dict]:
+    """Chip-level gate-minus-delay witness: counts pooled over all pairs before the test."""
+    pooled = {"pairs": [["all", "pooled"]], "records": []}
+    for r in block["records"]:
+        merged = defaultdict(int)
+        for counts in r["pair_counts"]:
+            for key, value in counts.items():
+                merged[key] += value
+        pooled["records"].append({"meta": r["meta"], "pair_counts": [dict(merged)]})
+    return leakage_witness(pooled)
+
+
 def transfer_summary(block: dict) -> list[dict]:
     rows = []
     for r in block["records"]:
         m = r["meta"]
-        if m.get("type") != "transfer":
+        if m.get("type") != "transfer" or m.get("final_x"):
             continue
         for index, pair in enumerate(block["pairs"]):
             counts = r["pair_counts"][index]
@@ -113,7 +185,7 @@ def transfer_summary(block: dict) -> list[dict]:
 
 
 def main():
-    blocks = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(P4.glob("[AB]/P4*.json"))}
+    blocks = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(P4.glob("[ABM]/P4*.json"))}
     pred = json.loads((P4 / "predictions_from_hw_p3.json").read_text(encoding="utf-8"))
     from src.deep_decision import ideal_gap_repeated
     from analysis.hardware.predict_hw_p4 import INSTANCE, A, B
@@ -147,7 +219,11 @@ def main():
                                       "triggered_rows": sum(r["triggered"] for r in excess),
                                       "triggered_pairs": sorted({tuple(r["pair"]) for r in excess if r["triggered"]})}
         elif block["kind"] == "transfer":
-            report["blocks"][name] = {"rows": transfer_summary(block)}
+            witness = leakage_witness(block)
+            report["blocks"][name] = {"rows": transfer_summary(block), "leakage_witness": witness,
+                                      "pooled_leakage_witness": pooled_leakage_witness(block),
+                                      "gate_leakage_pairs": sorted({tuple(r["pair"]) for r in witness
+                                                                    if r.get("gate_leakage_witness")})}
     if session_entries:
         pairs = [tuple(p) for p in json.loads((ROOT / "results/hw_p3/matching.json").read_text())["pairs"]]
         report["same_session_predictions"] = predict(boxes_from_entries(session_entries), pairs)

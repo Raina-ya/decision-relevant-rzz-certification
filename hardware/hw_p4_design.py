@@ -46,6 +46,7 @@ class P4Block:
     purpose: str
     keys: tuple[ProbeKey, ...] = ()
     thetas: tuple[float, ...] = ()
+    layers: tuple[int, ...] = DEPTHS
 
 
 def interleaved_probe_keys(theta: float) -> tuple[ProbeKey, ...]:
@@ -59,29 +60,39 @@ def probe_block(name, theta, shots, purpose):
 
 
 PLANS_P4: dict[str, tuple[P4Block, ...]] = {
+    # Budget priority (fixed 2026-11-30 before any run): H1 decision scan, then
+    # high-precision residuals at the two decision angles (3.5x HW-P3 shots, the
+    # projected minimum for an M0 harmful certificate on (151, 152) at p = 4 is 3x),
+    # then the transfer and leakage diagnostic.
     "A": (
-        P4Block("P4A1-decision-depth", "decision", 20000, "depth 1-5 decision, native and CZ, all pairs"),
-        probe_block("P4A2-probe-pi16-interleaved", THETA_A, 1500, "same-session residuals at candidate A's angle"),
-        probe_block("P4A3-probe-1.348-interleaved", THETA_B, 1500, "same-session residuals at candidate B's angle"),
-        P4Block("P4A4-transfer", "transfer", 2000, "population-transfer diagnostic at both angles",
+        P4Block("P4A1-decision-depth", "decision", 12000, "depth 1-5 decision, native and CZ, all pairs"),
+        probe_block("P4A2-probe-pi16-interleaved", THETA_A, 3500, "same-session residuals at candidate A's angle"),
+        probe_block("P4A3-probe-1.348-interleaved", THETA_B, 3500, "same-session residuals at candidate B's angle"),
+        P4Block("P4A4-transfer", "transfer", 2000, "population-transfer diagnostic and leakage witness",
                 thetas=(THETA_A, THETA_B)),
-        probe_block("P4A5-probe-pi8-interleaved", pi / 8, 1000, "chip map with interleaved reference at pi/8"),
-        probe_block("P4A6-probe-0.612-interleaved", 0.6118624420100085, 1000,
-                    "chip map with interleaved reference at 0.6119"),
+    ),
+    "M": (
+        P4Block("P4M1-decision-primary", "decision", 12000,
+                "minimal primary test: depths 1 and 4, native and CZ, all pairs", layers=(1, 4)),
+        P4Block("P4M2-transfer-leakage", "transfer", 1000, "minimal transfer and leakage witness",
+                thetas=(THETA_A, THETA_B)),
     ),
     "B": (
-        P4Block("P4B1-decision-depth-replicate", "decision", 20000, "cross-account replication of P4A1"),
+        P4Block("P4B1-decision-depth-replicate", "decision", 12000, "cross-account replication of P4A1"),
         P4Block("P4B2-transfer-replicate", "transfer", 2000, "cross-account replication of P4A4",
                 thetas=(THETA_A, THETA_B)),
         probe_block("P4B3-probe-pi16-interleaved", THETA_A, 1000, "replicate residuals at angle A"),
         probe_block("P4B4-probe-1.348-interleaved", THETA_B, 1000, "replicate residuals at angle B"),
+        probe_block("P4B5-probe-pi8-interleaved", pi / 8, 1000, "chip map with interleaved reference at pi/8"),
+        probe_block("P4B6-probe-0.612-interleaved", 0.6118624420100085, 1000,
+                    "chip map with interleaved reference at 0.6119"),
     ),
 }
 
 
-def decision_specs() -> tuple[dict, ...]:
+def decision_specs(layers: tuple[int, ...] = DEPTHS) -> tuple[dict, ...]:
     out = []
-    for p in DEPTHS:
+    for p in layers:
         for which, theta, beta in (("A", THETA_A, BETA_A), ("B", THETA_B, BETA_B)):
             for native in (True, False):
                 out.append({"type": "decision", "instance_id": "path-2q-deep", "layers": p, "candidate": which,
@@ -91,10 +102,18 @@ def decision_specs() -> tuple[dict, ...]:
 
 
 def transfer_specs(thetas) -> tuple[dict, ...]:
+    """Prepared states under k RZZ or delay, each read with and without a final X on both qubits.
+
+    The final-X variant enables the readout-level leakage witness of
+    theory/leakage_witness.md.
+    """
     out = []
     for prepared in ("01", "10", "11"):  # string "q1q0": rightmost character is logical qubit 0 (pair[0])
         for k in KS_TRANSFER:
-            for theta in thetas:
-                out.append({"type": "transfer", "prepared": prepared, "k": k, "kind": "rzz", "theta": theta})
-            out.append({"type": "transfer", "prepared": prepared, "k": k, "kind": "delay", "theta": None})
+            for final_x in (False, True):
+                for theta in thetas:
+                    out.append({"type": "transfer", "prepared": prepared, "k": k, "kind": "rzz", "theta": theta,
+                                "final_x": final_x})
+                out.append({"type": "transfer", "prepared": prepared, "k": k, "kind": "delay", "theta": None,
+                            "final_x": final_x})
     return tuple(out)

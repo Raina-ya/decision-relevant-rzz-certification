@@ -56,7 +56,8 @@ def transfer_circuit(spec: dict, npairs: int, seconds: float):
     from qiskit import QuantumCircuit
 
     n = 2 * npairs
-    circuit = QuantumCircuit(n, n, name=f"transfer_{spec['prepared']}_{spec['kind']}_k{spec['k']}")
+    circuit = QuantumCircuit(n, n, name=f"transfer_{spec['prepared']}_{spec['kind']}_k{spec['k']}"
+                                     f"{'_x' if spec.get('final_x') else ''}")
     for p in range(npairs):
         for bit in (0, 1):
             if spec["prepared"][1 - bit] == "1":
@@ -69,6 +70,8 @@ def transfer_circuit(spec: dict, npairs: int, seconds: float):
         for q in range(n):
             circuit.delay(spec["k"] * seconds, q, unit="s")
     circuit.barrier()
+    if spec.get("final_x"):
+        circuit.x(range(n))
     circuit.measure(range(n), range(n))
     return circuit
 
@@ -97,7 +100,7 @@ def build(block, target, pairs):
             items.append(({"type": "probe", **{**asdict(key), "circuit_kind": key.circuit_kind.value},
                            "rzz_seconds": seconds}, isa))
     elif block.kind == "decision":
-        for spec in decision_specs():
+        for spec in decision_specs(block.layers):
             isa = to_isa(decision_circuit(spec, len(pairs)), target, layout)
             counts = count_rzz(isa, pairs)
             expected = spec["layers"] if spec["implementation"] == "native-rzz" else 0

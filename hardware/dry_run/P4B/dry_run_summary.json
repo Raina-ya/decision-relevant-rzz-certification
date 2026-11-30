@@ -205,17 +205,17 @@
       "block": "P4B1-decision-depth-replicate",
       "kind": "decision",
       "circuits": 24,
-      "shots": 20000,
+      "shots": 12000,
       "max_isa_depth": 84,
-      "estimated_qpu_s": 134.4
+      "estimated_qpu_s": 80.6
     },
     {
       "block": "P4B2-transfer-replicate",
       "kind": "transfer",
-      "circuits": 40,
+      "circuits": 76,
       "shots": 2000,
-      "max_isa_depth": 66,
-      "estimated_qpu_s": 22.4
+      "max_isa_depth": 67,
+      "estimated_qpu_s": 42.6
     },
     {
       "block": "P4B3-probe-pi16-interleaved",
@@ -227,6 +227,22 @@
     },
     {
       "block": "P4B4-probe-1.348-interleaved",
+      "kind": "probe",
+      "circuits": 212,
+      "shots": 1000,
+      "max_isa_depth": 38,
+      "estimated_qpu_s": 59.4
+    },
+    {
+      "block": "P4B5-probe-pi8-interleaved",
+      "kind": "probe",
+      "circuits": 212,
+      "shots": 1000,
+      "max_isa_depth": 38,
+      "estimated_qpu_s": 59.4
+    },
+    {
+      "block": "P4B6-probe-0.612-interleaved",
       "kind": "probe",
       "circuits": 212,
       "shots": 1000,
