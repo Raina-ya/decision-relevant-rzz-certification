@@ -110,7 +110,19 @@ def gamma_interval_per_candidate(
     return GammaInterval(center - radius, center + radius, confidence)
 
 
-def _expectation_range(instance, candidate, centers, radii, points):
+def cut_spread(instance) -> float:
+    """Half the spectral width of the MaxCut observable, (max cut - min cut) / 2 [exact].
+
+    Since [P, A] = [P, A - c I], the derivative of an expectation with respect
+    to a residual angle entering as exp(-i x P / 2) with |P| = 1 is bounded by
+    |A - c I| for the best c, i.e. by this spread, which is at most |E| / 2
+    for MaxCut (min cut 0) [theory, draft].
+    """
+    cuts = [sum(((i >> a) & 1) != ((i >> b) & 1) for a, b in instance.edges) for i in range(1 << instance.qubits)]
+    return (max(cuts) - min(cuts)) / 2.0
+
+
+def _expectation_range(instance, candidate, centers, radii, points, lipschitz="edges"):
     """Valid [min, max] of one candidate's expected cut over a residual box.
 
     Grid evaluation plus a Lipschitz remainder: the expectation is
@@ -135,7 +147,8 @@ def _expectation_range(instance, candidate, centers, radii, points):
     for flat in product(*axes):
         errors = tuple(EdgeError(*flat[3 * e: 3 * e + 3]) for e in range(len(instance.edges)))
         values.append(exact_expected_cut(instance, candidate, errors))
-    remainder = len(instance.edges) * half_cells
+    constant = cut_spread(instance) if lipschitz == "spread" else float(len(instance.edges))
+    remainder = constant * half_cells
     return min(values) - remainder, max(values) + remainder
 
 
@@ -149,8 +162,12 @@ def gamma_interval_grid_bound(
     second_radii: tuple[EdgeError, ...],
     confidence: float,
     points: int = 5,
+    lipschitz: str = "edges",
 ) -> GammaInterval:
     """Gamma interval from per-candidate box optimization (tighter, still valid).
+
+    ``lipschitz="spread"`` uses the spectral-spread constant (`cut_spread`),
+    at most half the default ``"edges"`` constant; both are valid.
 
     The two candidates' residual boxes are independent, so
     min gamma = sigma-signed (min f_first - max f_second) and likewise for the
@@ -162,8 +179,8 @@ def gamma_interval_grid_bound(
     ideal = decision_gap(instance, first, second)
     if ideal == 0.0:
         raise ValueError("the ideal decision must not be tied")
-    lo1, hi1 = _expectation_range(instance, first, first_centers, first_radii, points)
-    lo2, hi2 = _expectation_range(instance, second, second_centers, second_radii, points)
+    lo1, hi1 = _expectation_range(instance, first, first_centers, first_radii, points, lipschitz)
+    lo2, hi2 = _expectation_range(instance, second, second_centers, second_radii, points, lipschitz)
     if ideal > 0.0:
         lower, upper = lo1 - hi2, hi1 - lo2
     else:

@@ -58,7 +58,7 @@ def signed_gap_repeated(instance, first, second, layers, first_errors, second_er
                    - expected_cut_repeated(instance, second, layers, second_errors))
 
 
-def _range_repeated(instance, candidate, layers, centers, radii, points):
+def _range_repeated(instance, candidate, layers, centers, radii, points, lipschitz="edges"):
     """Certified [min, max] of the expected cut over a residual box (grid + Lipschitz remainder).
 
     Each residual coordinate enters every layer once through exp(-i x P / 2),
@@ -79,16 +79,19 @@ def _range_repeated(instance, candidate, layers, centers, radii, points):
     for coords in product(*axes):
         errs = tuple(EdgeError(*coords[3 * e:3 * e + 3]) for e in range(len(instance.edges)))
         values.append(expected_cut_repeated(instance, candidate, layers, errs))
-    remainder = layers * len(instance.edges) * half_steps
+    from src.certify import cut_spread
+    constant = cut_spread(instance) if lipschitz == "spread" else float(len(instance.edges))
+    remainder = layers * constant * half_steps
     return min(values) - remainder, max(values) + remainder
 
 
 def gamma_interval_repeated(instance, first, second, layers, first_centers, first_radii,
-                            second_centers, second_radii, points: int = 5) -> tuple[float, float]:
+                            second_centers, second_radii, points: int = 5,
+                            lipschitz: str = "edges") -> tuple[float, float]:
     """Interval for the oriented depth-`layers` gap over both candidates' residual boxes [theory, draft]."""
     sign = 1.0 if ideal_gap_repeated(instance, first, second, layers) > 0 else -1.0
-    lo1, hi1 = _range_repeated(instance, first, layers, first_centers, first_radii, points)
-    lo2, hi2 = _range_repeated(instance, second, layers, second_centers, second_radii, points)
+    lo1, hi1 = _range_repeated(instance, first, layers, first_centers, first_radii, points, lipschitz)
+    lo2, hi2 = _range_repeated(instance, second, layers, second_centers, second_radii, points, lipschitz)
     if sign > 0:
         return lo1 - hi2, hi1 - lo2
     return lo2 - hi1, hi2 - lo1
