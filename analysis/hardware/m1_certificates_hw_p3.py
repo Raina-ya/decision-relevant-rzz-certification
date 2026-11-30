@@ -55,7 +55,7 @@ def verdicts(boxes, diag_boxes=None):
             verdict = certify(g, decision.margin).value
             if diag_boxes is not None:
                 d = [diag_boxes.get((pair, round(c.rzz_angles[0], 4))) for c in (first, second)]
-                if verdict != "harmful" and any(z["status"] == "triggered" for e in d if e for z in e["z_conservation"]):
+                if any(z["status"] == "triggered" for e in d if e for z in e["z_conservation"]):
                     verdict = "inconclusive (model-inadequate)"
             rows.append({"instance": iid, "pair": list(pair), "interval": [g.lower, g.upper], "verdict": verdict})
     return rows

@@ -44,17 +44,34 @@ a targeted prediction, not a random-instance test.
 - Incoherent noise shrinks measured gaps toward 0 but does not change their
   sign; an "undetermined" H1 outcome is reported as such.
 
-## Blocks
+## Blocks (revised 2026-11-30 before any run)
 
-Account A (cap 560 QPU s): P4A1 decision depth scan (24 circuits x 20000
-shots), P4A2/P4A3 probes at pi/16 and 1.348 with the control-|1> delay
-reference interleaved in the same job (212 circuits x 1500), P4A4
-population-transfer diagnostic (40 x 2000), P4A5/P4A6 interleaved probes at
-pi/8 and 0.6119 (212 x 1000). Account B: replication of the decision and
-transfer blocks, then the two decision-angle probes at 1000 shots.
+The first owner attempt stopped at the pre-submission ISA check (native RX
+mixer); no circuit reached the QPU. Before any data existed the plan was
+revised as follows.
+
+Account A (cap 560 QPU s, about 540 estimated): P4A1 decision depth scan (24
+circuits x 12000 shots); P4A2/P4A3 probes at pi/16 and 1.348 with the
+control-|1> delay reference interleaved (212 circuits x 3500 shots each);
+P4A4 transfer and leakage diagnostic (76 x 2000). Account B: replication of
+the decision and transfer blocks, the two decision-angle probes at 1000 shots,
+then interleaved chip maps at pi/8 and 0.6119. Label M (about 62 QPU s) is the
+minimal fallback: depths 1 and 4 only, plus the transfer and leakage block.
 All blocks run on the 49 HW-P3 pairs in parallel (98 qubits); dynamical
-decoupling and twirling off; the runner checks native-RZZ availability on
-every pair and the exact RZZ count per pair in every ISA circuit.
+decoupling and twirling off; native RX allowed as the QAOA mixer in both
+implementations; the runner checks native-RZZ availability on every pair and
+the exact RZZ count per pair in every ISA circuit.
+
+## Secondary hypothesis H3 (conditional on M0)
+
+Projection from the HW-P3 boxes (`analysis/power/hardware_calibrated_power.py`)
+shows that the M0 interval for (151, 152) at p = 4, spread constant, 5-point
+grid, excludes 0 from above once residual boxes have at least 3x the HW-P3
+shots; P4A2/P4A3 use 3.5x. H3: the same-session M0 raw rule certifies
+"harmful" for (151, 152) at p = 4. Under M1 the widening floor of this pair
+keeps the interval above 0 even at 10x shots, and OD11 v1 forces any verdict
+on a triggered pair to "inconclusive (model-inadequate)"; H3 is therefore
+reported as a raw M0 result only, never as an unconditional certificate.
 
 ## Population-transfer diagnostic
 

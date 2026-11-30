@@ -1,0 +1,1004 @@
+{
+ "evidence": "[hardware-locked inputs; projection, development]",
+ "path_3q": {
+  "instance": "path-3q",
+  "margin": 0.07728856980133825,
+  "rows": [
+   {
+    "shot_multiplier": 0.25,
+    "interval": [
+     0.060091012052085,
+     0.255855759245994
+    ],
+    "verdict": "inconclusive"
+   },
+   {
+    "shot_multiplier": 0.5,
+    "interval": [
+     0.08873826816178032,
+     0.22709013232490127
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "shot_multiplier": 1,
+    "interval": [
+     0.10897100416110139,
+     0.20677992049741767
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "shot_multiplier": 2,
+    "interval": [
+     0.12326680874070495,
+     0.19242745502638847
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "shot_multiplier": 4,
+    "interval": [
+     0.13337826170029787,
+     0.18228387164860793
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "shot_multiplier": 8,
+    "interval": [
+     0.1405319974742334,
+     0.17511406859128797
+    ],
+    "verdict": "harmless"
+   },
+   {
+    "shot_multiplier": 16,
+    "interval": [
+     0.1455923044468881,
+     0.17004572745834734
+    ],
+    "verdict": "harmless"
+   }
+  ]
+ },
+ "path_2q_deep": [
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 1,
+   "margin": 0.19276239312038485,
+   "first_decisive_multiplier": [
+    0.25,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      0.3380716486522319,
+      0.4276773840918324
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.3516192008692949,
+      0.41468576488854475
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.36105667113924095,
+      0.4055091587762746
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.3676544138640214,
+      0.39902553112509165
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.3722851438264268,
+      0.39444371356021857
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.37554877540393106,
+      0.39120534685445096
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.37785134466194087,
+      0.38891623343222165
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.3794769143179235,
+      0.387298343740918
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.38062506603182067,
+      0.3861544023454304
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.3814362809346066,
+      0.3853456755539641
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 2,
+   "margin": 0.04847552624041347,
+   "first_decisive_multiplier": [
+    2,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      -0.0033433242948138764,
+      0.1939289085451077
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.025577961514881342,
+      0.16415920767296927
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.04584562712277218,
+      0.1433721253183122
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.060024187391846534,
+      0.12880837323422478
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.06996936798366848,
+      0.11857882178489909
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.07701468205791398,
+      0.11138010251968458
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.08201073448954388,
+      0.106307302206059
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.08555057138894709,
+      0.10272906717900432
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.08805714787467961,
+      0.10020327685509767
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.08983132723229348,
+      0.09841948084391311
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 3,
+   "margin": 0.14585838201586004,
+   "first_decisive_multiplier": [
+    0.25,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      0.16334969348507095,
+      0.41756723474299867
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.20340912961723578,
+      0.3806836099804912
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.2309040132266295,
+      0.35499419501796975
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.2499221655575048,
+      0.33702842863289273
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.26315572658451053,
+      0.3245213178778116
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.27240532886155594,
+      0.3157952189891036
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.2788915597391249,
+      0.30957338276329566
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.2834508195827128,
+      0.30514633473510744
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.2866610753874494,
+      0.3020021884606721
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.28892424533967875,
+      0.29977207417927276
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 4,
+   "margin": 0.07613505189013076,
+   "first_decisive_multiplier": [
+    2,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      -0.02336020333226113,
+      0.328279237384835
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.029903536340400272,
+      0.27368424729444907
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.06642101550135376,
+      0.23633970734493842
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.09165094612205799,
+      0.21056002625648984
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.10918958386295474,
+      0.19264638624587418
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.12143870480993324,
+      0.18013808957712235
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.12998111004288726,
+      0.17137291597039978
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.13594632603389561,
+      0.1652148375300738
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.14018436434823983,
+      0.16088035729187666
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.14319110522377648,
+      0.15782539277946514
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 5,
+   "margin": 0.231726321112525,
+   "first_decisive_multiplier": [
+    0.25,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      0.26290734148341743,
+      0.6565995316135934
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.32628760736687534,
+      0.5976984961514025
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.3690074308996385,
+      0.5573971714919415
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.398136215878291,
+      0.5295855044581954
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.41819776545092885,
+      0.5103170069076631
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.43211110966717414,
+      0.49682947581630155
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.4418117376389529,
+      0.4873629433755909
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.4486008147287209,
+      0.4807050449902822
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.453366059953145,
+      0.4760154011014268
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.4567189556423814,
+      0.4727147642890185
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 1,
+   "margin": 0.19276239312038485,
+   "first_decisive_multiplier": [
+    0.5,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      0.16887147847910775,
+      0.4000679362549911
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.20643301434856898,
+      0.3683526032401375
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.23199404563053208,
+      0.34576816123705767
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.2495543179368589,
+      0.3296330166670376
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.26170961032903206,
+      0.31814398159825746
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.2701366490691541,
+      0.30998120525021555
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.27601483106814134,
+      0.3041902366776667
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.28016264287432086,
+      0.3000860344014034
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.2830911931321995,
+      0.2971792896126553
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.2851597753518209,
+      0.29512161030364187
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 2,
+   "margin": 0.04847552624041347,
+   "first_decisive_multiplier": null,
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      -0.1937974860071236,
+      0.26385808687417367
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      -0.12388300620652115,
+      0.19914428849951815
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      -0.07517244711147619,
+      0.152897996678869
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      -0.0412221047228081,
+      0.1199734077765609
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      -0.01741384555125014,
+      0.09658751112350603
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      -0.000616475144486095,
+      0.08000134578292012
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.011241353202396442,
+      0.06824912591510005
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.019615933030431132,
+      0.05992735181237044
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.025532457441147516,
+      0.054037230635659766
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.02971343342430008,
+      0.049869456362337194
+     ],
+     "verdict": "inconclusive"
+    }
+   ]
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 3,
+   "margin": 0.14585838201586004,
+   "first_decisive_multiplier": [
+    0.5,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      0.07965041599618283,
+      0.7170713902808559
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      0.17578320795631025,
+      0.6277631110061883
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.24346652809289449,
+      0.5635108228884835
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.29111694001103106,
+      0.5175806369268311
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.3246844211098901,
+      0.48487444830476556
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.34834926979128406,
+      0.461640540988402
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.36504466024417465,
+      0.4451606950312172
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.37683003806645415,
+      0.43348310791403133
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.3851531998863311,
+      0.42521384606150475
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.39103326634002067,
+      0.41936073074525254
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 4,
+   "margin": 0.07613505189013076,
+   "first_decisive_multiplier": [
+    4,
+    "harmful"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      -0.6147764386244746,
+      0.3221245760920813
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      -0.4756588768938032,
+      0.19074264305990765
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      -0.3768485989888852,
+      0.09579756319984722
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      -0.30693548055306585,
+      0.0278042820591482
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      -0.25752401826011084,
+      -0.02064000477090644
+     ],
+     "verdict": "harmful"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      -0.2226235940828485,
+      -0.05505502196438811
+     ],
+     "verdict": "harmful"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      -0.1979738886875381,
+      -0.07946156842276658
+     ],
+     "verdict": "harmful"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      -0.18056146048359406,
+      -0.09675230321793349
+     ],
+     "verdict": "harmful"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      -0.16825892199460687,
+      -0.10899396650756926
+     ],
+     "verdict": "harmful"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      -0.15956506620059757,
+      -0.11765737757692635
+     ],
+     "verdict": "harmful"
+    }
+   ]
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 5,
+   "margin": 0.231726321112525,
+   "first_decisive_multiplier": [
+    16,
+    "harmless"
+   ],
+   "rows": [
+    {
+     "shot_multiplier": 0.25,
+     "interval": [
+      -0.2686812250016064,
+      0.823555597525447
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 0.5,
+     "interval": [
+      -0.09747559246610002,
+      0.6803722113339121
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 1,
+     "interval": [
+      0.022920195436305607,
+      0.5748869171902218
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 2,
+     "interval": [
+      0.10727713295836903,
+      0.4983016065616865
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 4,
+     "interval": [
+      0.16638285355485563,
+      0.443087447894277
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 8,
+     "interval": [
+      0.20785077018582815,
+      0.4035577936483901
+     ],
+     "verdict": "inconclusive"
+    },
+    {
+     "shot_multiplier": 16,
+     "interval": [
+      0.23699102054095794,
+      0.3753826811536837
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 32,
+     "interval": [
+      0.2574934144360494,
+      0.35535408201181107
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 64,
+     "interval": [
+      0.2719354475088869,
+      0.3411392977470634
+     ],
+     "verdict": "harmless"
+    },
+    {
+     "shot_multiplier": 128,
+     "interval": [
+      0.2821258910742287,
+      0.33106249213308964
+     ],
+     "verdict": "harmless"
+    }
+   ]
+  }
+ ]
+}
