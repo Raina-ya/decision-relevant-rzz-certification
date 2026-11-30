@@ -275,11 +275,15 @@ def certify_instance(instance_id: str, residuals: list[dict], chain: list[int]) 
     confidence = 1 - 2 * ALPHA * len(pairs)  # union over candidate-angle boxes
     points = 5 if instance.qubits == 2 else 3
     interval = gamma_interval_grid_bound(instance, first, second, *boxes["first"], *boxes["second"], confidence, points)
+    spread = gamma_interval_grid_bound(instance, first, second, *boxes["first"], *boxes["second"], confidence, points,
+                                       lipschitz="spread")
     lipschitz = gamma_interval_per_candidate(instance, first, second, *boxes["first"], *boxes["second"], confidence)
     point = signed_gap_per_candidate(instance, first, second, boxes["first"][0], boxes["second"][0])
     return {"instance_id": instance_id, "margin": decision.margin, "gamma_point": point,
             "gamma_interval": [interval.lower, interval.upper], "confidence": confidence,
             "verdict": certify(interval, decision.margin).value,
+            "secondary_spread_bound": {"gamma_interval": [spread.lower, spread.upper],
+                                       "verdict": certify(spread, decision.margin).value},
             "secondary_lipschitz": {"gamma_interval": [lipschitz.lower, lipschitz.upper],
                                     "verdict": certify(lipschitz, decision.margin).value}}
 

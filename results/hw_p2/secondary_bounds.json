@@ -1,0 +1,107 @@
+{
+ "evidence": "[hardware-locked, exploratory pilot HW-P2; post-hoc analysis]",
+ "rows": {
+  "path-2q": {
+   "M0, edges constant (primary)": {
+    "interval": [
+     0.40214733266047675,
+     0.4375164603703705
+    ],
+    "verdict": "harmless",
+    "margin": 0.2101813494434443
+   },
+   "M0, spread constant": {
+    "interval": [
+     0.40999550766979564,
+     0.4296682853610516
+    ],
+    "verdict": "harmless",
+    "margin": 0.2101813494434443
+   },
+   "M0, spread constant, 5 points": {
+    "interval": [
+     0.40999550766979564,
+     0.4296682853610516
+    ],
+    "verdict": "harmless",
+    "margin": 0.2101813494434443
+   },
+   "M1, spread constant, 5 points": {
+    "interval": [
+     0.4078636905666777,
+     0.4318198311524083
+    ],
+    "verdict": "harmless",
+    "margin": 0.2101813494434443
+   }
+  },
+  "path-2q-sign": {
+   "M0, edges constant (primary)": {
+    "interval": [
+     0.13104538348429506,
+     0.1715986740856073
+    ],
+    "verdict": "harmless",
+    "margin": 0.07511333191880165
+   },
+   "M0, spread constant": {
+    "interval": [
+     0.13895544429129908,
+     0.1636886132786033
+    ],
+    "verdict": "harmless",
+    "margin": 0.07511333191880165
+   },
+   "M0, spread constant, 5 points": {
+    "interval": [
+     0.13895544429129908,
+     0.1636886132786033
+    ],
+    "verdict": "harmless",
+    "margin": 0.07511333191880165
+   },
+   "M1, spread constant, 5 points": {
+    "interval": [
+     0.13579647324571853,
+     0.1669946180589137
+    ],
+    "verdict": "harmless",
+    "margin": 0.07511333191880165
+   }
+  },
+  "path-3q": {
+   "M0, edges constant (primary)": {
+    "interval": [
+     -0.015258698467218723,
+     0.33101173671155437
+    ],
+    "verdict": "inconclusive",
+    "margin": 0.07728856980133825
+   },
+   "M0, spread constant": {
+    "interval": [
+     0.0675625123422059,
+     0.24819052590212975
+    ],
+    "verdict": "inconclusive",
+    "margin": 0.07728856980133825
+   },
+   "M0, spread constant, 5 points": {
+    "interval": [
+     0.10897100416110139,
+     0.20677992049741767
+    ],
+    "verdict": "harmless",
+    "margin": 0.07728856980133825
+   },
+   "M1, spread constant, 5 points": {
+    "interval": [
+     0.08868282900216529,
+     0.22683504827803525
+    ],
+    "verdict": "harmless",
+    "margin": 0.07728856980133825
+   }
+  }
+ }
+}
