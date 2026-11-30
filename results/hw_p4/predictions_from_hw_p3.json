@@ -1,0 +1,3914 @@
+{
+ "evidence": "[exact computation on hardware-locked, exploratory pilot HW-P3 inputs]",
+ "decision": {
+  "candidate_A": {
+   "theta": 0.19634954084936207,
+   "beta": 0.25
+  },
+  "candidate_B": {
+   "theta": 1.3479504370305564,
+   "beta": -1.25
+  }
+ },
+ "point_reversals": [
+  [
+   [
+    151,
+    152
+   ],
+   4
+  ]
+ ],
+ "rows": [
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38339250014456966,
+   "interval": [
+    0.3143680302375497,
+    0.4521896193322293
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09412057334600915,
+   "interval": [
+    -0.047532513634162665,
+    0.23675026607524705
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29436468789678877,
+   "interval": [
+    0.09083680209122724,
+    0.495061406153372
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15048413629150606,
+   "interval": [
+    -0.12033526601251593,
+    0.4230959888588081
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    53,
+    54
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46475656450103137,
+   "interval": [
+    0.1355620790073014,
+    0.7908425233842785
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    11,
+    12
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.383971107857596,
+   "interval": [
+    0.3115414856213724,
+    0.4558777366035549
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    11,
+    12
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09277190807608893,
+   "interval": [
+    -0.05565524817500467,
+    0.24113671385445928
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    11,
+    12
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2951031390845475,
+   "interval": [
+    0.08576277418348577,
+    0.503868296050219
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    11,
+    12
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15181824318012194,
+   "interval": [
+    -0.12937637139473135,
+    0.4316019540819019
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    11,
+    12
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4623075876799676,
+   "interval": [
+    0.1216030425880229,
+    0.7975095110907533
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    135,
+    139
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38230332321059984,
+   "interval": [
+    0.31128681555295956,
+    0.4528125895333265
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    135,
+    139
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09194902773179486,
+   "interval": [
+    -0.05312650014303377,
+    0.2371623181834051
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    135,
+    139
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2972435535275497,
+   "interval": [
+    0.09186374778149653,
+    0.5014176661243653
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    135,
+    139
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14812320504159415,
+   "interval": [
+    -0.12580511051839394,
+    0.4221805862848571
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    135,
+    139
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4642488126724201,
+   "interval": [
+    0.13261677234765357,
+    0.792897317028454
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    131,
+    132
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38444598850482425,
+   "interval": [
+    0.31394813537338756,
+    0.4543267615040544
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    131,
+    132
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08895496159183464,
+   "interval": [
+    -0.05568305216895714,
+    0.23311957315080145
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    131,
+    132
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29681460358675665,
+   "interval": [
+    0.09302337818350792,
+    0.5014852411583729
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    131,
+    132
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15499764998505003,
+   "interval": [
+    -0.12247564921490817,
+    0.42779453138380036
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    131,
+    132
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4559815443135862,
+   "interval": [
+    0.1172333307541365,
+    0.784049888910666
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    14,
+    15
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3835961040087595,
+   "interval": [
+    0.31380592521160705,
+    0.4528254293504081
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    14,
+    15
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.0905652978623922,
+   "interval": [
+    -0.05138800042330882,
+    0.23249653464211012
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    14,
+    15
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29534108749511523,
+   "interval": [
+    0.09370508094342911,
+    0.4963717651694649
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    14,
+    15
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15360337863281243,
+   "interval": [
+    -0.11826530906083621,
+    0.42380102223830346
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    14,
+    15
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.45937990823695984,
+   "interval": [
+    0.12812185306931606,
+    0.7841720488910398
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    111,
+    112
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3869864225034591,
+   "interval": [
+    0.31757131477918477,
+    0.4559757704255263
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    111,
+    112
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.10322857960919707,
+   "interval": [
+    -0.03938068569813602,
+    0.24594307027234746
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    111,
+    112
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.28786451840985183,
+   "interval": [
+    0.0848804106216563,
+    0.490334139810215
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    111,
+    112
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1485019461870794,
+   "interval": [
+    -0.12591760934541607,
+    0.42051620271574186
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    111,
+    112
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4617678902184998,
+   "interval": [
+    0.12763290381864625,
+    0.7872605420361433
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    109,
+    110
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3835485882106946,
+   "interval": [
+    0.30955860133875024,
+    0.4570152538288457
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    109,
+    110
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09290771766891526,
+   "interval": [
+    -0.05822181528492307,
+    0.2441916353618643
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    109,
+    110
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29548549500755716,
+   "interval": [
+    0.08139088463273958,
+    0.5083849799352086
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    109,
+    110
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15070442638900133,
+   "interval": [
+    -0.1344595768225102,
+    0.4357434568953179
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    109,
+    110
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4632282622454016,
+   "interval": [
+    0.11770353850799942,
+    0.804967511352908
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    149,
+    150
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3832659866473333,
+   "interval": [
+    0.312860730672107,
+    0.453130599915569
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    149,
+    150
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09576042980157884,
+   "interval": [
+    -0.04790513230623611,
+    0.23940862489552883
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    149,
+    150
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2943682829320546,
+   "interval": [
+    0.0910400375598247,
+    0.4969629505381056
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    149,
+    150
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1472485956274453,
+   "interval": [
+    -0.12529256687094775,
+    0.41881598212564575
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    149,
+    150
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46478514867890913,
+   "interval": [
+    0.13438867189695827,
+    0.7902872946029355
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    97,
+    107
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3841913243837955,
+   "interval": [
+    0.28682044338113055,
+    0.47991622763493735
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    97,
+    107
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09009224216909612,
+   "interval": [
+    -0.10734252845132852,
+    0.2871333153489667
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    97,
+    107
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2958912941803755,
+   "interval": [
+    0.015032847985377684,
+    0.5754264442899539
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    97,
+    107
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15526572603533045,
+   "interval": [
+    -0.22316435305456567,
+    0.5322528255321168
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    97,
+    107
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46051914458980236,
+   "interval": [
+    -0.00017254451805043258,
+    0.9160498925501152
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    100,
+    101
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3842427897867122,
+   "interval": [
+    0.30425195682819367,
+    0.4637773317338213
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    100,
+    101
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08484084385601115,
+   "interval": [
+    -0.07907233492862842,
+    0.24943472768295827
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    100,
+    101
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29797575541934374,
+   "interval": [
+    0.06339285339734724,
+    0.5304533375992129
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    100,
+    101
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.16030125585746802,
+   "interval": [
+    -0.15360952574554357,
+    0.4736971505640898
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    100,
+    101
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4558061277668797,
+   "interval": [
+    0.07158108438266178,
+    0.8318761587637049
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    142,
+    143
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38283804178482195,
+   "interval": [
+    0.3095181953000871,
+    0.45576656511263774
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    142,
+    143
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08730846345658827,
+   "interval": [
+    -0.06263220130339398,
+    0.2379122021251798
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    142,
+    143
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2985094708813183,
+   "interval": [
+    0.08444326056752727,
+    0.5101144160246024
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    142,
+    143
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15447664367754102,
+   "interval": [
+    -0.12917841397969365,
+    0.4401826224731694
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    142,
+    143
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46117035148024665,
+   "interval": [
+    0.11676946741883626,
+    0.80439651789166
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3840459208262792,
+   "interval": [
+    0.3133125616911089,
+    0.45424436506063326
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09727978384011993,
+   "interval": [
+    -0.04716081723799043,
+    0.24193058201538398
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2928067892734626,
+   "interval": [
+    0.08785881313738897,
+    0.4962904682080642
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14817482446480812,
+   "interval": [
+    -0.12570792752674015,
+    0.42241050683465253
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46507456026770116,
+   "interval": [
+    0.13342659284465122,
+    0.793487669488479
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    65,
+    66
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38258818425773106,
+   "interval": [
+    0.2839137203149966,
+    0.479964308459873
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    65,
+    66
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.0918552308190313,
+   "interval": [
+    -0.10827687770317973,
+    0.2921566783957653
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    65,
+    66
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29694330801145374,
+   "interval": [
+    0.010426912370385233,
+    0.5812965222467995
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    65,
+    66
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14911211551209527,
+   "interval": [
+    -0.2337186724911575,
+    0.5320991565188031
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    65,
+    66
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4638510800066304,
+   "interval": [
+    -0.0029218008004791574,
+    0.9258298899739309
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    120,
+    121
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3845468779961264,
+   "interval": [
+    0.3112897364661668,
+    0.45732777266204894
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    120,
+    121
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.10050533427532146,
+   "interval": [
+    -0.04898594730094791,
+    0.25072876338009115
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    120,
+    121
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2904970444959821,
+   "interval": [
+    0.076428982062973,
+    0.501823390226708
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    120,
+    121
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14729993885123932,
+   "interval": [
+    -0.13666897285261936,
+    0.43330350288686004
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    120,
+    121
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4670559825334609,
+   "interval": [
+    0.12270385996478775,
+    0.8090354530384334
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    89,
+    90
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3835988623336834,
+   "interval": [
+    0.3035473351793643,
+    0.4628385507863109
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    89,
+    90
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.0846438756924959,
+   "interval": [
+    -0.07887788165981396,
+    0.24832673466300115
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    89,
+    90
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2986913396845859,
+   "interval": [
+    0.06706540080460799,
+    0.5285151192091353
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    89,
+    90
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1591348409064409,
+   "interval": [
+    -0.15077124089862115,
+    0.46989264157607624
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    89,
+    90
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4578827631007725,
+   "interval": [
+    0.08141428253699326,
+    0.8321484947059735
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    137,
+    147
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38486072647210107,
+   "interval": [
+    0.306754375698678,
+    0.46237536615510655
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    137,
+    147
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.07961095850276018,
+   "interval": [
+    -0.0803764674386932,
+    0.2400320950985016
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    137,
+    147
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2989753067176767,
+   "interval": [
+    0.07161904443500666,
+    0.524366554497977
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    137,
+    147
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.16786650970555872,
+   "interval": [
+    -0.13558111296813605,
+    0.4718053530392853
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    137,
+    147
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.45224732876112944,
+   "interval": [
+    0.08226903804307312,
+    0.8179454088716342
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    44,
+    45
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3844342595209916,
+   "interval": [
+    -2.823412002562036,
+    3.5922968235900172
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    44,
+    45
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.07785351427284715,
+   "interval": [
+    -6.34268206736986,
+    6.499473112437698
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    44,
+    45
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.30017122493578186,
+   "interval": [
+    -9.31860458334796,
+    9.916127335023962
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    44,
+    45
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.16839809869611766,
+   "interval": [
+    -12.654783917780811,
+    12.993109014634259
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    44,
+    45
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4518822120132946,
+   "interval": [
+    -15.567692090833798,
+    16.466717539943147
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    104,
+    105
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "verdict": "not evaluable"
+  },
+  {
+   "pair": [
+    104,
+    105
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "verdict": "not evaluable"
+  },
+  {
+   "pair": [
+    104,
+    105
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "verdict": "not evaluable"
+  },
+  {
+   "pair": [
+    104,
+    105
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "verdict": "not evaluable"
+  },
+  {
+   "pair": [
+    104,
+    105
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "verdict": "not evaluable"
+  },
+  {
+   "pair": [
+    153,
+    154
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3827869839312937,
+   "interval": [
+    0.31169828488443896,
+    0.45335002582007283
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    153,
+    154
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09325036164571487,
+   "interval": [
+    -0.05147725240683704,
+    0.23821236827128356
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    153,
+    154
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2957670966547268,
+   "interval": [
+    0.09027025352053586,
+    0.49975967176854263
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    153,
+    154
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14875070169673338,
+   "interval": [
+    -0.12501187953421583,
+    0.4230052670391274
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    153,
+    154
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46404505246554223,
+   "interval": [
+    0.1321933478574202,
+    0.7930384630171734
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    91,
+    92
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38628330029601593,
+   "interval": [
+    0.3163276474714871,
+    0.45575768925867904
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    91,
+    92
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08781855989651072,
+   "interval": [
+    -0.056421977800810375,
+    0.231928874978367
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    91,
+    92
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2960282451018839,
+   "interval": [
+    0.09168255214268395,
+    0.5007222863130816
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    91,
+    92
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15852567795639227,
+   "interval": [
+    -0.12040913833137651,
+    0.4327867864069052
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    91,
+    92
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.44792041016553186,
+   "interval": [
+    0.10599882415088982,
+    0.7789333692027275
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    3,
+    4
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3834065233929047,
+   "interval": [
+    0.3110071669535032,
+    0.45523880588100746
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    3,
+    4
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09208462146155183,
+   "interval": [
+    -0.055423864360547914,
+    0.23939736144980592
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    3,
+    4
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.295733632787734,
+   "interval": [
+    0.08733354125325071,
+    0.5042226538731867
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    3,
+    4
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15050778804416645,
+   "interval": [
+    -0.1310923339709522,
+    0.4287135635985859
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    3,
+    4
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.45899507910971504,
+   "interval": [
+    0.11585712209349927,
+    0.7925111558706782
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3816348947532393,
+   "interval": [
+    0.3127457595251412,
+    0.45004424877532073
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09364598668090277,
+   "interval": [
+    -0.04694386008401458,
+    0.23442874120033572
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29704950838555716,
+   "interval": [
+    0.09750739234609995,
+    0.495461335933034
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14455103022375287,
+   "interval": [
+    -0.1225649117883793,
+    0.4110228237306864
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    5,
+    6
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4649889075980003,
+   "interval": [
+    0.14075640341193074,
+    0.7839432310427881
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    9,
+    10
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3763080690949266,
+   "interval": [
+    0.306260847561556,
+    0.4460540457021933
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    9,
+    10
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09533381978354405,
+   "interval": [
+    -0.04763520126996254,
+    0.23899038099609854
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    9,
+    10
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.3016497084488301,
+   "interval": [
+    0.09704885086207399,
+    0.5039529594971985
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    9,
+    10
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.12809978055151933,
+   "interval": [
+    -0.14306681231533158,
+    0.4008562390302357
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    9,
+    10
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4735006483352789,
+   "interval": [
+    0.14560172099180776,
+    0.7992840936256178
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    30,
+    31
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38212884407351166,
+   "interval": [
+    0.30599443218928624,
+    0.45766771305135057
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    30,
+    31
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08456746223095557,
+   "interval": [
+    -0.07122791685855617,
+    0.24075865178305614
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    30,
+    31
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.3003638024491934,
+   "interval": [
+    0.0794497929693474,
+    0.5191241657687563
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    30,
+    31
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15514652491886427,
+   "interval": [
+    -0.13955349947133727,
+    0.45114249613123986
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    30,
+    31
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46003822102180847,
+   "interval": [
+    0.1025026266663191,
+    0.8152540628607383
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    123,
+    136
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3851559307802714,
+   "interval": [
+    0.3125736937855744,
+    0.4573885821947606
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    123,
+    136
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08245607831758917,
+   "interval": [
+    -0.0669996397148876,
+    0.23206444370815266
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    123,
+    136
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2979939647419043,
+   "interval": [
+    0.08695603638463223,
+    0.50834451271014
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    123,
+    136
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.16488004982143756,
+   "interval": [
+    -0.11900954120955881,
+    0.44707623328909474
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    123,
+    136
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.45318740988154516,
+   "interval": [
+    0.10766155450628298,
+    0.7921602331544871
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    69,
+    78
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3831232724614485,
+   "interval": [
+    0.3092432876196103,
+    0.45644872544104653
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    69,
+    78
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.0951852009573459,
+   "interval": [
+    -0.05588719896777228,
+    0.24634335539485236
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    69,
+    78
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2949954932574843,
+   "interval": [
+    0.08108768162181856,
+    0.5077189586189126
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    69,
+    78
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1472377772672115,
+   "interval": [
+    -0.13895239558004113,
+    0.43342402227522553
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    69,
+    78
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46523031904940326,
+   "interval": [
+    0.11881396492607699,
+    0.8083907193405957
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    63,
+    64
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38321968502267384,
+   "interval": [
+    0.3063515771262517,
+    0.45941151165470906
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    63,
+    64
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09546720944745851,
+   "interval": [
+    -0.06190219442552691,
+    0.25275994238151567
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    63,
+    64
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2948832563634044,
+   "interval": [
+    0.07246281448580438,
+    0.5166375034107367
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    63,
+    64
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14673571280355246,
+   "interval": [
+    -0.15296131618881875,
+    0.4445451959400537
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    63,
+    64
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4640954290363506,
+   "interval": [
+    0.10045927073735994,
+    0.8204308183412972
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    99,
+    115
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3846875707928731,
+   "interval": [
+    0.3087467183443476,
+    0.4600785401743037
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    99,
+    115
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09643645756799019,
+   "interval": [
+    -0.059216712544489236,
+    0.2519961662720507
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    99,
+    115
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2933493293883851,
+   "interval": [
+    0.07249778397101653,
+    0.5141035882907117
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    99,
+    115
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14869710667511166,
+   "interval": [
+    -0.14921683354173726,
+    0.44332754613027187
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    99,
+    115
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4611238833396045,
+   "interval": [
+    0.09813621910204784,
+    0.8141047271410546
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    21,
+    22
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38163204669791645,
+   "interval": [
+    0.2999170855273599,
+    0.4627439381538707
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    21,
+    22
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.10018683682605484,
+   "interval": [
+    -0.06557807538103369,
+    0.2662722600844948
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    21,
+    22
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.292989076410444,
+   "interval": [
+    0.05711743368852762,
+    0.5270463149997404
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    21,
+    22
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.139775510261125,
+   "interval": [
+    -0.1750393039219414,
+    0.45465387869714996
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    21,
+    22
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4680433930123534,
+   "interval": [
+    0.08637372836264018,
+    0.844521542779426
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    126,
+    127
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3838458850949077,
+   "interval": [
+    0.2944869103907267,
+    0.4726742359084892
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    126,
+    127
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08926962612939188,
+   "interval": [
+    -0.09345731877291269,
+    0.2730889706802483
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    126,
+    127
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2965244026583561,
+   "interval": [
+    0.03328624788064527,
+    0.5563602047965484
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    126,
+    127
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15542939266445005,
+   "interval": [
+    -0.19572765884533305,
+    0.5078740828502872
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    126,
+    127
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4605759972448695,
+   "interval": [
+    0.030629771510962467,
+    0.8839662821579882
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    80,
+    81
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38443796221236426,
+   "interval": [
+    0.2945065220419449,
+    0.4735248868409327
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    80,
+    81
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08730606117036027,
+   "interval": [
+    -0.09722040465970097,
+    0.27256344574991864
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    80,
+    81
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2966557392029582,
+   "interval": [
+    0.03245197170804143,
+    0.558109300979122
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    80,
+    81
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15764696494848862,
+   "interval": [
+    -0.1993929362784695,
+    0.5135033244504921
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    80,
+    81
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.45344721114274744,
+   "interval": [
+    0.015773367995572385,
+    0.8797553636076776
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    19,
+    35
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3832845613325458,
+   "interval": [
+    0.309922248816245,
+    0.4562874707655459
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    19,
+    35
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09636262342854865,
+   "interval": [
+    -0.05389772044454855,
+    0.24742887781780348
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    19,
+    35
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2938938471262114,
+   "interval": [
+    0.07858186733166478,
+    0.5064390488733201
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    19,
+    35
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1474939160172105,
+   "interval": [
+    -0.13844566269435404,
+    0.4354519261341582
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    19,
+    35
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4663775104729033,
+   "interval": [
+    0.11931848062371525,
+    0.8107752968926228
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    140,
+    141
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38185670821227713,
+   "interval": [
+    0.3026492558513977,
+    0.46046608007942164
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    140,
+    141
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.10976393965412085,
+   "interval": [
+    -0.05138285647185645,
+    0.2707342569731141
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    140,
+    141
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2894201228601555,
+   "interval": [
+    0.05971869393432333,
+    0.5190670673959927
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    140,
+    141
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.12905268203329734,
+   "interval": [
+    -0.17994256305430406,
+    0.4349353614049058
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    140,
+    141
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4727408892695173,
+   "interval": [
+    0.09713393614499621,
+    0.8390329789559482
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    32,
+    33
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.382103950482962,
+   "interval": [
+    0.2928587156298771,
+    0.47032715360392713
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    32,
+    33
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.1028481931918494,
+   "interval": [
+    -0.07972998972572232,
+    0.28554008415808474
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    32,
+    33
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2924705048224021,
+   "interval": [
+    0.03453031845551913,
+    0.547992198461803
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    32,
+    33
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.13707141865174033,
+   "interval": [
+    -0.20948601899773067,
+    0.4848605368297957
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    32,
+    33
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.47082138867774015,
+   "interval": [
+    0.053603638173648216,
+    0.8851926294710822
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    117,
+    125
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3836950558796625,
+   "interval": [
+    -2.8289190815117107,
+    3.5960501273004075
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    117,
+    125
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08489884196046713,
+   "interval": [
+    -6.346435625201084,
+    6.516435843417826
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    117,
+    125
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2987987404312319,
+   "interval": [
+    -9.331974460108498,
+    9.92839445500407
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    117,
+    125
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15858886679019557,
+   "interval": [
+    -12.687543710032317,
+    13.003503314824066
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    117,
+    125
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.457659319938951,
+   "interval": [
+    -15.588100648317159,
+    16.49649990913417
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    42,
+    43
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38529726808094994,
+   "interval": [
+    0.3137421666146293,
+    0.4565587455991504
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    42,
+    43
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08029103690452993,
+   "interval": [
+    -0.06742357142079058,
+    0.22833138801599412
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    42,
+    43
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29866414340161873,
+   "interval": [
+    0.08924465934505427,
+    0.5070015549386708
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    42,
+    43
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1673370526423346,
+   "interval": [
+    -0.11502696894972592,
+    0.4485448844959609
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    42,
+    43
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4509658941807698,
+   "interval": [
+    0.10611514616244697,
+    0.7892477566763461
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    84,
+    85
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38441411806506454,
+   "interval": [
+    0.31150042375345144,
+    0.456683917175268
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    84,
+    85
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09773916216437092,
+   "interval": [
+    -0.05147062940572933,
+    0.24634871201365688
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    84,
+    85
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29351028721643324,
+   "interval": [
+    0.08308019212466689,
+    0.5052841505646556
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    84,
+    85
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14494461410649412,
+   "interval": [
+    -0.1421647505092391,
+    0.4260354128904768
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    84,
+    85
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.45875384485300025,
+   "interval": [
+    0.10845348382143355,
+    0.7971206241785175
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    36,
+    41
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3812462157517258,
+   "interval": [
+    0.27819649466714913,
+    0.4830497237691984
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    36,
+    41
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09603284823974506,
+   "interval": [
+    -0.11515335090005185,
+    0.3083338079812331
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    36,
+    41
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2949074318406708,
+   "interval": [
+    -0.005933556104109505,
+    0.5900283949915521
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    36,
+    41
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14446008602222948,
+   "interval": [
+    -0.25923492822287775,
+    0.552289132951538
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    36,
+    41
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.469291908832956,
+   "interval": [
+    -0.01927064181649918,
+    0.9536248198130306
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    24,
+    25
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38167798480400417,
+   "interval": [
+    0.30613707663346773,
+    0.45680025798050067
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    24,
+    25
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08716719264691788,
+   "interval": [
+    -0.06732418595690592,
+    0.24286580671371083
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    24,
+    25
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29881240802539666,
+   "interval": [
+    0.07670868237521922,
+    0.5169164730356026
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    24,
+    25
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15359821489711928,
+   "interval": [
+    -0.13981532244606332,
+    0.45086316554969674
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    24,
+    25
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46397256909865264,
+   "interval": [
+    0.10720772484090813,
+    0.8197831736929486
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    7,
+    8
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3757346756612932,
+   "interval": [
+    0.3000274232828478,
+    0.45079927900064437
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    7,
+    8
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09055186108081392,
+   "interval": [
+    -0.06397752725490663,
+    0.24499427524107736
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    7,
+    8
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.3048746988981889,
+   "interval": [
+    0.08614202071723387,
+    0.5230203530647387
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    7,
+    8
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.13036543960438068,
+   "interval": [
+    -0.1635428960259604,
+    0.4225134348531877
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    7,
+    8
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.47049773919167676,
+   "interval": [
+    0.11412889970957923,
+    0.8201000626902489
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    49,
+    50
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38561453880161295,
+   "interval": [
+    0.3060112490280608,
+    0.46457503162101216
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    49,
+    50
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09239682881382541,
+   "interval": [
+    -0.07110017664781981,
+    0.2557318592315233
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    49,
+    50
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29358635263037425,
+   "interval": [
+    0.06297238392197246,
+    0.5238156418116859
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    49,
+    50
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15668267014119983,
+   "interval": [
+    -0.15452106148529296,
+    0.4656732737713172
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    49,
+    50
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4598098199778509,
+   "interval": [
+    0.08178576381960612,
+    0.8307526302802724
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    67,
+    68
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38239033128113964,
+   "interval": [
+    0.29741517663290096,
+    0.4663504557165693
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    67,
+    68
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.10254771892438835,
+   "interval": [
+    -0.0688445652998545,
+    0.27365119990229325
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    67,
+    68
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.28944333398282535,
+   "interval": [
+    0.047758149144152495,
+    0.5301908748735611
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    67,
+    68
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14132177642088473,
+   "interval": [
+    -0.18495722598664305,
+    0.46593728083733027
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    67,
+    68
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4660106567997415,
+   "interval": [
+    0.0708221787985936,
+    0.8544189904824626
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    128,
+    129
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38502602522562857,
+   "interval": [
+    0.31402265875340196,
+    0.455573834558906
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    128,
+    129
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.0944796832698011,
+   "interval": [
+    -0.05143164723546295,
+    0.24061715477653003
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    128,
+    129
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29350123339027334,
+   "interval": [
+    0.0862568563896412,
+    0.499699420133203
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    128,
+    129
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1522460162222809,
+   "interval": [
+    -0.12692559793932345,
+    0.43004467420682624
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    128,
+    129
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4600452154963807,
+   "interval": [
+    0.12028791879987091,
+    0.7924513359588412
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    70,
+    71
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38348077779370904,
+   "interval": [
+    0.3072838661771883,
+    0.4591301157008481
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    70,
+    71
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09659680116608449,
+   "interval": [
+    -0.05973498303266417,
+    0.25311335252880585
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    70,
+    71
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29427016925472593,
+   "interval": [
+    0.07207041607527431,
+    0.5153307391493832
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    70,
+    71
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.14601984758622744,
+   "interval": [
+    -0.15295496202865977,
+    0.44372157546669766
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    70,
+    71
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4641013148371597,
+   "interval": [
+    0.10075451729421711,
+    0.8202991517175413
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    27,
+    28
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3495303483506911,
+   "interval": [
+    0.2737306154322191,
+    0.42505458886663433
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    27,
+    28
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.07250929723604854,
+   "interval": [
+    -0.08230789976786385,
+    0.2266960170852137
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    27,
+    28
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.33992729995536625,
+   "interval": [
+    0.11875821490578098,
+    0.563121990232083
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    27,
+    28
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.06201232801708895,
+   "interval": [
+    -0.24219924329807727,
+    0.3595651226027227
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    27,
+    28
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.46187207103820194,
+   "interval": [
+    0.08796156280883857,
+    0.8237212072927599
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    87,
+    88
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.35149889256609546,
+   "interval": [
+    0.27873239497864066,
+    0.4238257036395965
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    87,
+    88
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.07924707090803135,
+   "interval": [
+    -0.06810107583209157,
+    0.22696877468425986
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    87,
+    88
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.3309966460539495,
+   "interval": [
+    0.11872279468197627,
+    0.5429925006632936
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    87,
+    88
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.06998312439697824,
+   "interval": [
+    -0.21724319208517062,
+    0.35182417239914776
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    87,
+    88
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.47470641276041814,
+   "interval": [
+    0.12270079484975138,
+    0.8146646180877708
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    133,
+    134
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.38384501484286987,
+   "interval": [
+    0.30774098550763285,
+    0.45937704270346125
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    133,
+    134
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.08755619054417202,
+   "interval": [
+    -0.0684611748260836,
+    0.24392553623203517
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    133,
+    134
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.29701701645343165,
+   "interval": [
+    0.0760086198936814,
+    0.5162036411499837
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    133,
+    134
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.15698779753776676,
+   "interval": [
+    -0.13934222171296873,
+    0.4533504765893499
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    133,
+    134
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.4588328353321019,
+   "interval": [
+    0.09903061544434322,
+    0.8135516604033601
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    102,
+    103
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.3796581954989288,
+   "interval": [
+    0.29752280511614404,
+    0.46129286726215435
+   ],
+   "verdict": "harmless",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    102,
+    103
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.09841510013591057,
+   "interval": [
+    -0.06948101224518771,
+    0.26791740967063804
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    102,
+    103
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.2939230846479096,
+   "interval": [
+    0.049897817126656974,
+    0.5321231952294948
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    102,
+    103
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": 0.1406904119515221,
+   "interval": [
+    -0.18196904134712433,
+    0.4684935592012768
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    102,
+    103
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.47359071262476954,
+   "interval": [
+    0.07989373782165476,
+    0.8638531045717757
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 1,
+   "ideal_oriented_gap": 0.3855247862407697,
+   "margin": 0.19276239312038485,
+   "point": 0.2901461443417164,
+   "interval": [
+    0.12133826552895063,
+    0.45642394133863906
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 2,
+   "ideal_oriented_gap": 0.09695105248082694,
+   "margin": 0.04847552624041347,
+   "point": 0.039798045779173785,
+   "interval": [
+    -0.296484007314639,
+    0.3742095568820318
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 3,
+   "ideal_oriented_gap": 0.2917167640317201,
+   "margin": 0.14585838201586004,
+   "point": 0.4052104744959548,
+   "interval": [
+    -0.08850081221184974,
+    0.8954781631932278
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 4,
+   "ideal_oriented_gap": 0.1522701037802615,
+   "margin": 0.07613505189013076,
+   "point": -0.13859599715120818,
+   "interval": [
+    -0.8194717193952108,
+    0.5384206836061729
+   ],
+   "verdict": "inconclusive",
+   "point_order": "reversed"
+  },
+  {
+   "pair": [
+    151,
+    152
+   ],
+   "layers": 5,
+   "ideal_oriented_gap": 0.46345264222505,
+   "margin": 0.231726321112525,
+   "point": 0.3066510150954693,
+   "interval": [
+    -0.5303587050716014,
+    1.1281658176981288
+   ],
+   "verdict": "inconclusive",
+   "point_order": "preserved"
+  }
+ ]
+}
