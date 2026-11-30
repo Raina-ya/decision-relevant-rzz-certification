@@ -3,16 +3,17 @@
   "issued_by": "Zhen-Jun Liu",
   "scope": "HW-P4 exploratory depth-resolved decision pilot (docs/protocol/HW-P4_protocol.md)",
   "authorization": "Owner chat of 2026-11-30 11:09 +08:00: full delegation of all decisions except push, including preparing hardware runs on the remaining IBM Quantum quota; standing delegation of 2026-11-27 to run hardware on two accounts. The owner executes the runner personally.",
-  "commit": "8de2b1e0347d622a44f40facbcf3b8c0f4eb58d4",
+  "commit": "98fc0e22d253ca511e8b415ebea7bd7b49f08206",
   "script": "hardware/run_hw_p4.py",
-  "script_sha256": "931de5f36366ff86c6f47db1e9e12a5a5316f2444e2a8bfbf211582c24a2ecb7",
+  "script_sha256": "de14186e56a5d4063fd602ea28960f0c0a1e17330fc27c323f11563eebb0e6fe",
   "backends": [
     "ibm_marrakesh"
   ],
   "accounts": [
     "A",
-    "B"
+    "B",
+    "M (minimal plan, either account)"
   ],
   "recorded_by": "Claude (agent), 2026-11-30",
-  "reissued": "2026-11-30 11:35 +08:00: runner fixed to accept native RX after a pre-submission stop (no QPU time used)."
+  "reissued": "2026-11-30 12:05 +08:00: leakage witness, budget refocus and plan M added before any HW-P4 data."
 }
