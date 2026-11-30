@@ -50,7 +50,12 @@ analysis found gate-associated control-flip excess in 167 of 2352
 family-wise-adjusted pair--angle--depth--role cells across 33 of 49 pairs,
 growing with repetition depth.  Consequently, widespread population transfer
 makes most chip-wide harmless verdicts model-inadequate under the prespecified
-diagnostic policy.  The hardware evidence is exploratory, backend- and
+diagnostic policy.  We show that if control-state changes are irreversible and
+visible in readout, a computable widening of the control-branch phase sets
+restores the certificate; under this weaker model 45 and 44 of 49 pairs are
+certified harmless for the two decisions, and 43 of 49 remain so with
+chip-wide Bonferroni control.  For layer-repeated decisions the residual
+precision needed for a certificate grows linearly with depth.  The hardware evidence is exploratory, backend- and
 time-specific, and does not constitute a confirmatory certificate.
 \end{abstract}
 
@@ -77,7 +82,7 @@ platform and compilation constraints\cite{IBM-FRACTIONAL,
 IBM-FRACTIONAL-TUTORIAL,IBM-QPU-INFO,JAVADIABHARI2024}, and recent studies already
 use native fractional $R_{ZZ}$ for QAOA, Trotterized dynamics, and quantum
 walks on IBM hardware\cite{MONTANEZBARRERA2025,WANG2025LCQAOA,HUNG2025,
-AWUAH2026}.  One of them reports that the fractional $R_{ZZ}$ performed
+AWUAH2026,NAGAO2026,LEVIATAN2026,RYU2026}.  One of them reports that the fractional $R_{ZZ}$ performed
 markedly worse than the fractional $R_X$ in its experiments\cite{RYBOTYCKI2025}.  Current documentation
 describes an $R_{ZZ}$ error averaged over angles rather than a decision-specific
 guarantee.  The appropriate question is therefore not whether a reported gate
@@ -143,7 +148,9 @@ WALLMAN2014LEAKAGE,WALLMAN2015UNITARITY,SHELDON2015,CROSS2015,GAMBETTA2012,
 HARPER2016,ONORATI2018,HASHAGEN2018,DIRKSE2018,KONG2021,COMBES2017,HELSEN2021,
 HOTHEM2024}, and its assumptions on gate dependence, noise correlations, and
 leakage have been analyzed in detail\cite{EPSTEIN2013,BALL2015,WALLMAN2017,
-WOOD2017,MUHONEN2014}.  Cycle and
+WOOD2017,MUHONEN2014}.  Coherent errors of whole gate layers can be estimated
+robustly to Pauli noise\cite{KAUFMANN2025}, a layer-level counterpart to the
+pair-level residuals used here.  Cycle and
 layer-oriented methods retain more circuit context and scale to larger
 devices\cite{ERHARD2019,PROCTOR2021,POLLORENO2023,MCKAY2023LF,PROCTOR2022CAP}.
 RB model violations, temporal drift, and context dependence remain relevant
@@ -173,7 +180,7 @@ states and for derived figures of merit are available\cite{CHRISTANDL2012,
 FAIST2016}; the present tolerance is instead induced by a downstream
 decision.  Dimension-bounded and sample-efficient
 gate verification provide alternative confidence-qualified routes
-\cite{ZHANG2021,NOLLER2024,MIKLIN2026,SHAFFER2022,BARBERARODRIGUEZ2026}.  Direct or compressed
+\cite{ZHANG2021,NOLLER2024,MIKLIN2026,MIKLIN2024QSQ,SHAFFER2022,BARBERARODRIGUEZ2026}.  Direct or compressed
 learning methods can reduce measurement cost under structural assumptions
 \cite{FLAMMIA2021,HUANG2022LEARN,CHEN2023LEARN,HANGLEITER2024}.  None of these
 generic summaries alone supplies the signed, angle-specific decision gap used
@@ -358,6 +365,26 @@ analysis it was approximately three times narrower than the one-point
 Lipschitz construction \evidence{sim, development}.  This factor is an
 empirical comparison on the stored boxes, not a universal rate.
 
+The constant $|E|$ is not sharp.  Because $[P,A]=[P,A-cI]$ for every scalar
+$c$, the derivative of a candidate expectation with respect to one residual
+angle is bounded by $\min_c\|U^\dagger C_GU-cI\|=(c_{\max}-c_{\min})/2$, the
+spectral spread of the MaxCut observable.  For path graphs this is $|E|/2$,
+which halves the remainder \evidence{theory, draft}.  We keep $|E|$ for the
+prespecified HW-P2 and HW-P3 results and report the spread constant as a
+secondary bound.
+
+\subsection{Depth scaling}
+
+Repeating the same cost and mixer layer $p$ times defines a depth-$p$
+candidate.  Because the residual model is angle-local, the same residual acts
+in every layer, so each residual coordinate enters $p$ times and the projected
+expectation is $p\,(c_{\max}-c_{\min})/2$-Lipschitz per coordinate.  For a
+fixed margin, the half-width of the residual box that still allows a harmless
+certificate therefore shrinks as $1/p$; equivalently, at fixed precision the
+certificate becomes inconclusive at a depth inversely proportional to the box
+width \evidence{theory, draft}.  The exact layer-repeated expectation and its
+certified range are implemented in \code{src/deep\_decision.py}.
+
 \subsection{Spectral-metric insufficiency}
 
 For $z_1,z_2\in\{+1,-1\}$, the eigenphase generator of $E(e)$ is
@@ -407,6 +434,46 @@ $\eps=\pm0.28$ share $F_{\rm avg}=0.98442$ but give a harmless and a reversed
 decision. \evidence{exact, development}.}
 \label{fig:c7}
 \end{figure}
+
+\subsection{Robustness to control-state flips}
+\label{sec:m1}
+
+The M0 probe assumes the control stays in its prepared computational state.
+Consider instead model M1: M0 for the coherent part, plus control-state changes
+that are (A1) irreversible before readout and (A2) visible, i.e.\ read in the
+other computational state.  Relaxation satisfies both; coherent exchange
+violates A1 and leakage can violate A2.
+
+\begin{lemma}[Phase bias from flip histories]
+\label{lem:m1}
+Let $z_0=V_0e^{ik\phi_c}$ be the M0 target coherence in control branch $c$ after
+$k$ gates, and let flip histories $h\neq0$ occur with total probability
+$P_{\rm any}$ and give coherences $z_h$ with $|z_h|\leq V_0$.  Then the
+measured coherence $z=\sum_hP(h)z_h$ satisfies $|z/z_0-1|\leq2P_{\rm any}$, and
+if $2P_{\rm any}<1$, $|\arg z-k\phi_c|\leq\arcsin(2P_{\rm any})$.
+\end{lemma}
+\begin{proof}
+$z/z_0-1=-P_{\rm any}+\sum_{h\neq0}P(h)z_h/z_0$ and each $|z_h/z_0|\leq1$.  A disk
+of radius $r<1$ around $1$ subtends half-angle $\arcsin r$.
+\evidence{theory, draft}
+\end{proof}
+
+Under A1 and A2, $P_{\rm any}$ is bounded by the measured control flip rate
+$F_k$, and a one-sided Hoeffding limit $F_k^U$ is an upper confidence bound.
+
+\begin{theorem}[Widened phase sets]
+\label{thm:m1}
+Widen every control-branch circular phase set at depth $k$ by
+$\arcsin(\min\{1,2F_k^U\})$ (the full circle if $2F_k^U\geq1$) and allocate
+the flip limits inside the Bonferroni budget.  Under M1, on the event that all
+sets and limits cover, the unwrapped slopes contain the M0 slopes of the
+coherent part, and Theorem~\ref{thm:rule} holds with the enlarged union bound.
+\end{theorem}
+
+The per-gate widening is about $2F_k/k$, first order in the per-gate flip
+probability.  A numerical check over 2000 random flip histories never exceeded
+the bound \evidence{sim, development}.  Section~\ref{sec:hardware} applies the
+widening to both pilots.
 
 \subsection{Decision-cost lower bound}
 
@@ -592,7 +659,12 @@ Table~\ref{tab:hwp2cert} preserves both the raw conditional rule and OD11.
 The raw intervals for the two 2-qubit instances lie on the harmless side, but
 all three primary outputs are inconclusive because the diagnostic triggered.
 The $k\leq16$ column is a post-lock sensitivity analysis and does not replace
-the pilot result.
+the pilot result.  A post-hoc recomputation with the spread constant and a
+five-point grid places path-3q at $[0.109,0.207]$ under M0 and
+$[0.089,0.227]$ under M1, both above its margin 0.077; the grid density was
+chosen after the three-point result, so the prespecified result remains
+inconclusive \evidence{hardware-locked, exploratory pilot HW-P2; post-hoc
+analysis}.
 
 \begin{table*}[t]
 \centering
@@ -703,12 +775,12 @@ sensitivity analyses.  The path-2q not-evaluable pair is omitted from slash
 counts but retained in the source map.}
 \label{tab:hwp3cert}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-Instance & raw map & OD11 absolute & any excess over delay & excess over allowed rate\\
+Instance & raw map & OD11 absolute & any excess over delay & excess over allowed rate & M1 widened\\
 \midrule
-path-2q & 46 harmless / 2 inc. / 1 N.E. & 17 harmless / 31 M.I. & 8 / 40 & 30 / 17 (+1 inc.)\\
-path-2q-sign & 47 harmless / 2 inc. & 18 harmless / 30 M.I. (+1 inc.) & 10 / 39 & 34 / 14 (+1 inc.)\\
+path-2q & 46 harmless / 2 inc. / 1 N.E. & 17 harmless / 31 M.I. & 8 / 40 & 30 / 17 (+1 inc.) & 45 / 3 inc.\\
+path-2q-sign & 47 harmless / 2 inc. & 18 harmless / 30 M.I. (+1 inc.) & 10 / 39 & 34 / 14 (+1 inc.) & 44 / 4 inc.\\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -756,6 +828,21 @@ exchange-like terms, and parallel-operation crosstalk are possible causes, not
 tested.  The supported statement is only that gate-associated population
 transfer under this parallel context violates M0 on many pairs at the tested
 depths.
+
+The excess grows sublinearly with depth: over $k=4$--32 the median log--log
+slope of probe-minus-delay excess is 0.6 (interquartile range 0.28--0.85),
+far from the slope 2 expected for small-angle coherent exchange
+\evidence{hardware-locked, exploratory pilot HW-P3; post-hoc analysis}.  This
+is consistent with incoherent transfer, the case covered by M1, but does not
+exclude leakage.  Applying Theorem~\ref{thm:m1} to the same data keeps 194 of
+196 boxes identified (median $\eps$ half-width 0.0175 instead of about 0.012)
+and certifies path-2q harmless on 45 pairs and path-2q-sign on 44, with 3 and
+4 inconclusive and none harmful.  With chip-wide Bonferroni over 49 pairs the
+counts are 43 and 43.  OD11 v2 records all three columns---raw, M0 with the
+diagnostics, and M1---and fixes the diagnostic level per pair, because
+shrinking it with the number of pairs would weaken the model check exactly
+when the claim grows \evidence{hardware-locked, exploratory pilot HW-P3;
+post-hoc analysis}.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -810,8 +897,17 @@ diagnostic gate, and prospective-power gate remain open.
 
 \subsection{Next steps}
 
-HW-P4 should compose the stored residual boxes through deeper QAOA layers and
-compare projected versus directly measured decisions as depth grows.  A deep
+HW-P4 (protocol and predictions committed before any run) tests the
+framework prospectively on all 49 pairs at once.  A layer-repeated two-qubit
+decision was chosen whose depth-4 order the HW-P3 residual centers predict to
+reverse on pair 151--152 alone (point $\gamma=-0.139$ against an ideal
+$+0.152$), because that pair's residuals at the two candidate angles have
+opposite signs.  The primary test is whether the native-$R_{ZZ}$ decision
+reverses there while the CZ decomposition does not; certified intervals from
+the HW-P3 boxes are inconclusive for $p\geq2$, illustrating the depth scaling
+above.  The same session re-measures the residuals with the delay reference
+interleaved in each job and adds a population-transfer diagnostic that
+separates exchange-like transfer from relaxation.  A deep
 $k$ study should interleave the elapsed-time-matched control-$|1\rangle$
 reference with the probe blocks, use a shorter cadence, and distinguish leakage or exchange-like
 behavior with an approved non-pulse diagnostic.  Multi-edge simulation should
@@ -834,7 +930,10 @@ can accompany opposite QAOA decisions.  Seeded simulations quantify the cost
 of the conservative construction.  Exploratory hardware pilots found no
 harmful pair, but widespread gate-associated control flips caused most
 chip-wide raw harmless outputs to become model-inadequate under the
-prespecified policy.  That negative result defines the required next design:
+prespecified policy.  If those flips are irreversible and visible, a
+computable widening restores most of the certificates, so the remaining
+open assumption is leakage, which computational-basis probes cannot see.
+That result defines the required next design:
 model-qualified, time-interleaved, multiplicity-aware, and prospectively powered.
 
 \FloatBarrier
@@ -866,6 +965,9 @@ HW-P3 box counts and residual summaries & \code{results/hw\_p3/HW-P3\_report.md}
 HW-P3 decision map & \code{results/hw\_p3/certificate\_map.json} & same label; absolute OD11 is primary\\
 Broad delay-reference sensitivity & \code{results/hw\_p3/t1\_excess.json}; report Sec. 5 & \evidence{hardware-locked, exploratory pilot HW-P3; post-hoc analysis}; unadjusted cellwise screen\\
 Family-wise delay-reference sensitivity & \code{results/hw\_p3/t1\_excess\_familywise\_all\_angles.json}; \code{t1\_excess\_analysis.json}; report Secs. 6--7 & \evidence{hardware-locked, exploratory pilot HW-P3; result-informed amendment}; Bonferroni over 2352 rows; elapsed-time matched, not time-interleaved\\
+M1 widening, HW-P3 M1 and chip-wide columns & \code{analysis/hardware/m1\_certificates\_hw\_p3.py}; \code{results/hw\_p3/m1\_certificates.json}; \code{theory/control\_flip\_robustness.md} & \evidence{hardware-locked, exploratory pilot HW-P3; post-hoc analysis}; conditional on A1, A2\\
+HW-P2 spread-constant bounds & \code{results/hw\_p2/secondary\_bounds.json} & \evidence{hardware-locked, exploratory pilot HW-P2; post-hoc analysis}\\
+HW-P4 predictions & \code{results/hw\_p4/predictions\_from\_hw\_p3.json}; \code{docs/protocol/HW-P4\_protocol.md} & \evidence{exact computation on HW-P3 inputs}; committed before any HW-P4 run\\
 C7 witness figure & \code{paper/figures/generate\_figures.py} (exact recomputation from \code{src/decision.py}) & \evidence{exact, development}\\
 \bottomrule
 \end{tabularx}
